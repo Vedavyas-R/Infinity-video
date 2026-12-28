@@ -7,6 +7,7 @@ import { Part4, PART4_DURATION_FRAMES } from "../part4/Part4";
 import { Part3, PART3_DURATION_FRAMES } from "../part3/Part3";
 import { Part2, PART2_DURATION_FRAMES } from "../part2/Part2";
 import { Part1, PART1_DURATION_FRAMES } from "../part1/Part1";
+import { FullVideo, FULL_VIDEO_DURATION_FRAMES } from "../FullVideo";
 
 const PRELOAD_ASSETS = [
   "images/cold_doom_throne.jpg",
@@ -102,7 +103,14 @@ const PRELOAD_ASSETS = [
   "images/part1/nomad_steve_iw.jpg",
 ];
 
-type ChapterId = "cold-open" | "part-5" | "part-4" | "part-3" | "part-2" | "part-1";
+type ChapterId =
+  | "full-live"
+  | "cold-open"
+  | "part-5"
+  | "part-4"
+  | "part-3"
+  | "part-2"
+  | "part-1";
 
 interface BeatMarker {
   label: string;
@@ -121,7 +129,35 @@ interface ChapterConfig {
   beats: BeatMarker[];
 }
 
+const FULL_VIDEO_BEATS: BeatMarker[] = [
+  { label: "00 Cold Open", time: "0:00", frame: 0 },
+  { label: "05 Ten-Year Jump", time: "0:50", frame: 1495 },
+  { label: "Noah Jupe / Franklin", time: "1:28", frame: 2633 },
+  { label: "04 Loki's Trap", time: "2:02", frame: 3654 },
+  { label: "Yggdrasil TVA Card", time: "2:18", frame: 4142 },
+  { label: "03 Earth-1438 Life Raft", time: "3:10", frame: 5711 },
+  { label: "ACDC Cue", time: "3:17", frame: 5903 },
+  { label: "02 Valhalla Loophole", time: "4:24", frame: 7907 },
+  { label: "16 IG Bios Wiped", time: "4:55", frame: 8845 },
+  { label: "Rune King Thor Army", time: "5:16", frame: 9470 },
+  { label: "01 The 2.0024 Mistake", time: "5:33", frame: 9977 },
+  { label: "Chalkboard 2.0024", time: "5:56", frame: 10675 },
+  { label: "1964 FF Annual #2", time: "6:22", frame: 11471 },
+  { label: "Mjolnir Flies Home", time: "6:49", frame: 12267 },
+  { label: "randrop Outro", time: "7:03", frame: 12692 },
+];
+
 const CHAPTERS: ChapterConfig[] = [
+  {
+    id: "full-live",
+    badge: "FULL VIDEO",
+    title: "Complete Video (7:07)",
+    subtitle: "All 6 Parts Combined · Cold Open + #05 → #01 (0:00 – 7:07)",
+    ready: true,
+    durationInFrames: FULL_VIDEO_DURATION_FRAMES,
+    component: FullVideo,
+    beats: FULL_VIDEO_BEATS,
+  },
   {
     id: "cold-open",
     badge: "00",
@@ -263,7 +299,7 @@ const CHAPTERS: ChapterConfig[] = [
 ];
 
 export const App: React.FC = () => {
-  const [activeId, setActiveId] = useState<ChapterId>("part-1");
+  const [activeId, setActiveId] = useState<ChapterId>("full-live");
   const playerRef = useRef<PlayerRef>(null);
 
   useEffect(() => {
@@ -350,7 +386,7 @@ export const App: React.FC = () => {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))",
             gap: 10,
             marginBottom: 20,
           }}
@@ -385,10 +421,14 @@ export const App: React.FC = () => {
                     fontSize: 12,
                     fontWeight: 700,
                     letterSpacing: "0.08em",
-                    color: isSelected ? "#34d399" : "#facc15",
+                    color: isSelected
+                      ? "#34d399"
+                      : ch.badge.startsWith("FULL")
+                        ? "#38bdf8"
+                        : "#facc15",
                   }}
                 >
-                  <span>PART {ch.badge}</span>
+                  <span>{ch.badge.startsWith("FULL") ? ch.badge : `PART ${ch.badge}`}</span>
                   <span>{ch.ready ? "READY" : "NEXT"}</span>
                 </div>
                 <div style={{ fontSize: 14, fontWeight: 700, marginTop: 4 }}>{ch.title}</div>

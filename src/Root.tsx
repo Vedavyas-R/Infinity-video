@@ -5,10 +5,19 @@ import { Part4, PART4_DURATION_FRAMES } from "./part4/Part4";
 import { Part3, PART3_DURATION_FRAMES } from "./part3/Part3";
 import { Part2, PART2_DURATION_FRAMES } from "./part2/Part2";
 import { Part1, PART1_DURATION_FRAMES } from "./part1/Part1";
+import { FullVideo, FULL_VIDEO_DURATION_FRAMES } from "./FullVideo";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <Folder name="Secret-Wars">
+      <Composition
+        id="SecretWars-FullVideo"
+        component={FullVideo}
+        durationInFrames={FULL_VIDEO_DURATION_FRAMES}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
       <Composition
         id="SecretWars-ColdOpen"
         component={ColdOpen}

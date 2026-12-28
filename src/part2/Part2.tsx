@@ -19,7 +19,7 @@ import {
 export const PART2_START_FRAME = 7907;
 export const PART2_DURATION_FRAMES = 2070;
 
-const PART2_SFX: ReadonlyArray<{
+export const PART2_SFX: ReadonlyArray<{
   frame: number;
   src: string;
   volume: number;

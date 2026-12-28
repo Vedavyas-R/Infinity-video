@@ -19,7 +19,7 @@ import {
 
 export const COLD_OPEN_DURATION_FRAMES = 1495;
 
-const COLD_OPEN_SFX: ReadonlyArray<{
+export const COLD_OPEN_SFX: ReadonlyArray<{
   frame: number;
   src: string;
   volume: number;
