@@ -16,84 +16,6 @@ import {
   VignetteOverlay,
 } from "../components/ForensicHud";
 
-/* Shared clean Yggdrasil TVA Metallic Keycard prop */
-const TvaYggdrasilCard: React.FC<{ subtitle: string; badge: string }> = ({ subtitle, badge }) => (
-  <div
-    style={{
-      background:
-        "linear-gradient(135deg, rgba(34, 24, 14, 0.96) 0%, rgba(16, 22, 20, 0.96) 58%, rgba(28, 20, 12, 0.96) 100%)",
-      border: `2px solid ${PALETTE.gold}`,
-      borderRadius: 16,
-      padding: "36px 40px",
-      boxShadow: "0 24px 60px rgba(0,0,0,0.85), inset 0 0 36px rgba(251, 191, 36, 0.14)",
-      display: "flex",
-      flexDirection: "column",
-      gap: 24,
-    }}
-  >
-    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-      <div style={{ fontFamily: FONT_MONO, fontSize: 18, fontWeight: 700, color: PALETTE.gold, letterSpacing: "0.18em" }}>
-        TIME VARIANCE AUTHORITY
-      </div>
-      <div
-        style={{
-          fontFamily: FONT_MONO,
-          fontSize: 16,
-          fontWeight: 700,
-          color: PALETTE.emeraldBright,
-          padding: "5px 12px",
-          border: `1px solid ${PALETTE.emeraldBright}`,
-          borderRadius: 6,
-          backgroundColor: "rgba(6, 78, 59, 0.45)",
-        }}
-      >
-        {badge}
-      </div>
-    </div>
-
-    {/* Clean Engraved Yggdrasil Branching Tree Emblem */}
-    <div
-      style={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: "18px 0",
-        borderTop: "1px solid rgba(251, 191, 36, 0.25)",
-        borderBottom: "1px solid rgba(251, 191, 36, 0.25)",
-      }}
-    >
-      <svg width="168" height="168" viewBox="0 0 120 120">
-        <defs>
-          <radialGradient id="tva-tree-glow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#34d399" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="#34d399" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        <circle cx="60" cy="60" r="56" fill="url(#tva-tree-glow)" stroke="#fbbf24" strokeWidth="2.5" />
-        {/* Trunk & Yggdrasil Branches */}
-        <path
-          d="M60 100 L60 22 M60 66 C44 58, 36 46, 26 36 M60 62 C76 54, 84 44, 94 34 M60 48 C48 40, 44 30, 38 20 M60 46 C72 38, 76 28, 82 18 M60 80 C45 84, 34 90, 26 98 M60 80 C75 84, 86 90, 94 98"
-          fill="none"
-          stroke="#34d399"
-          strokeWidth="3.2"
-          strokeLinecap="round"
-        />
-        <circle cx="60" cy="60" r="5" fill="#fbbf24" />
-      </svg>
-    </div>
-
-    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
-      <div>
-        <div style={{ fontFamily: FONT_MONO, fontSize: 16, color: PALETTE.textMuted }}>AUTHORIZATION SEAL</div>
-        <div style={{ fontFamily: FONT_DISPLAY, fontSize: 42, fontWeight: 700, color: PALETTE.textPrimary }}>
-          YGGDRASIL KEYCARD
-        </div>
-      </div>
-      <div style={{ fontFamily: FONT_MONO, fontSize: 18, fontWeight: 700, color: PALETTE.gold }}>{subtitle}</div>
-    </div>
-  </div>
-);
-
 /* ============================================================================
  * BEAT 4.1 (f0..f80 | global f3654..f3734): #04 Title Card
  * "Number four. Loki's Time-Slipping Trap."
@@ -407,7 +329,7 @@ export const P4Beat4TvaYggdrasilCard: React.FC = () => {
           display: "grid",
           gridTemplateColumns: "1fr 1fr",
           gap: 44,
-          alignItems: "center",
+          alignItems: "stretch",
         }}
       >
         {/* Left: Loki knocking on Steve's door */}
@@ -448,9 +370,15 @@ export const P4Beat4TvaYggdrasilCard: React.FC = () => {
           </div>
         </div>
 
-        {/* Right: TVA Yggdrasil Keycard */}
+        {/* Right: Real Yggdrasil TVA Card from Avengers: Doomsday */}
         <div
           style={{
+            position: "relative",
+            height: "100%",
+            borderRadius: 14,
+            overflow: "hidden",
+            border: `2px solid ${PALETTE.gold}`,
+            boxShadow: "0 20px 50px rgba(0,0,0,0.75)",
             opacity: cardShow
               ? interpolate(frame, [84, 100], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })
               : 0.25,
@@ -465,7 +393,31 @@ export const P4Beat4TvaYggdrasilCard: React.FC = () => {
             }px, 0px)`,
           }}
         >
-          <TvaYggdrasilCard badge="POST-SEASON 2 EMBLEM" subtitle="WORLD TREE SEAL" />
+          <Img
+            src={staticFile("images/part4/tva_yggdrasil_hand.jpg")}
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              objectPosition: "58% 45%",
+              willChange: "transform",
+              transform: `scale(${interpolate(frame, [84, 180], [1.02, 1.09], {
+                extrapolateLeft: "clamp",
+                extrapolateRight: "clamp",
+              })}) translateZ(0)`,
+            }}
+          />
+          <AbsoluteFill
+            style={{ background: "linear-gradient(180deg, rgba(6,10,14,0) 52%, rgba(6,10,14,0.95) 100%)" }}
+          />
+          <div style={{ position: "absolute", left: 30, right: 30, bottom: 28 }}>
+            <div style={{ fontFamily: FONT_MONO, fontSize: 19, fontWeight: 700, color: PALETTE.emeraldBright }}>
+              POST-SEASON 2 EMBLEM // TIME VARIANCE AUTHORITY
+            </div>
+            <div style={{ fontFamily: FONT_DISPLAY, fontSize: 52, fontWeight: 700, color: PALETTE.textPrimary }}>
+              YGGDRASIL TVA CARD
+            </div>
+          </div>
         </div>
       </div>
     </AbsoluteFill>
@@ -873,7 +825,7 @@ export const P4Beat8SteveKeycardPocket: React.FC = () => {
           display: "grid",
           gridTemplateColumns: "1fr 1fr",
           gap: 44,
-          alignItems: "center",
+          alignItems: "stretch",
         }}
       >
         <div
@@ -912,7 +864,42 @@ export const P4Beat8SteveKeycardPocket: React.FC = () => {
           </div>
         </div>
 
-        <TvaYggdrasilCard badge="IN STEVE'S POCKET" subtitle="ACTIVE EXTRACTION KEY" />
+        <div
+          style={{
+            position: "relative",
+            height: "100%",
+            borderRadius: 14,
+            overflow: "hidden",
+            border: `2px solid ${PALETTE.gold}`,
+            backgroundColor: "#090e15",
+          }}
+        >
+          <Img
+            src={staticFile("images/part4/tva_card_pair.jpg")}
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              objectPosition: "50% 35%",
+              willChange: "transform",
+              transform: `scale(${interpolate(frame, [0, 171], [1.0, 1.06], {
+                extrapolateLeft: "clamp",
+                extrapolateRight: "clamp",
+              })}) translateZ(0)`,
+            }}
+          />
+          <AbsoluteFill
+            style={{ background: "linear-gradient(180deg, rgba(6,10,14,0) 56%, rgba(6,10,14,0.95) 100%)" }}
+          />
+          <div style={{ position: "absolute", left: 32, right: 32, bottom: 28 }}>
+            <div style={{ fontFamily: FONT_MONO, fontSize: 19, fontWeight: 700, color: PALETTE.gold }}>
+              IN STEVE&apos;S POCKET // 414-620701-401220
+            </div>
+            <div style={{ fontFamily: FONT_DISPLAY, fontSize: 52, fontWeight: 700, color: PALETTE.textPrimary }}>
+              ACTIVE TVA KEYCARD
+            </div>
+          </div>
+        </div>
       </div>
     </AbsoluteFill>
   );

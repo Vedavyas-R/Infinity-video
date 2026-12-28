@@ -43,6 +43,8 @@ const PRELOAD_ASSETS = [
   "images/part4/thanos_timestone.jpg",
   "images/part4/council_kangs_comic.jpg",
   "images/part4/kang_conqueror.jpg",
+  "images/part4/tva_yggdrasil_hand.jpg",
+  "images/part4/tva_card_pair.jpg",
 ];
 
 type ChapterId = "cold-open" | "part-5" | "part-4" | "part-3" | "part-2" | "part-1";
