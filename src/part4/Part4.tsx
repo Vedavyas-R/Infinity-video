@@ -1,6 +1,7 @@
 import React from "react";
 import { Audio } from "@remotion/media";
 import { AbsoluteFill, Sequence, staticFile, useVideoConfig } from "remotion";
+import { BackgroundMusic } from "../components/BackgroundMusic";
 import {
   P4Beat1TitleCard,
   P4Beat2OffScreenDeath,
@@ -18,26 +19,6 @@ import {
 
 export const PART4_START_FRAME = 3654;
 export const PART4_DURATION_FRAMES = 2057;
-
-export const PART4_SFX: ReadonlyArray<{
-  frame: number;
-  src: string;
-  volume: number;
-}> = [
-  { frame: 4, src: "sfx/seal_stamp.wav", volume: 0.16 },
-  { frame: 206, src: "sfx/seal_stamp.wav", volume: 0.17 },
-  { frame: 248, src: "sfx/whoosh_glide.wav", volume: 0.15 },
-  { frame: 488, src: "sfx/sonar_tick.wav", volume: 0.14 },
-  { frame: 572, src: "sfx/shimmer_chime.wav", volume: 0.16 },
-  { frame: 668, src: "sfx/whoosh_glide.wav", volume: 0.14 },
-  { frame: 956, src: "sfx/sonar_tick.wav", volume: 0.15 },
-  { frame: 1072, src: "sfx/seal_stamp.wav", volume: 0.17 },
-  { frame: 1186, src: "sfx/whoosh_glide.wav", volume: 0.15 },
-  { frame: 1234, src: "sfx/seal_stamp.wav", volume: 0.17 },
-  { frame: 1526, src: "sfx/shimmer_chime.wav", volume: 0.16 },
-  { frame: 1752, src: "sfx/seal_stamp.wav", volume: 0.18 },
-  { frame: 1800, src: "sfx/sonar_tick.wav", volume: 0.15 },
-];
 
 export const Part4Visuals: React.FC = () => {
   const { fps } = useVideoConfig();
@@ -86,8 +67,6 @@ export const Part4Visuals: React.FC = () => {
 };
 
 export const Part4: React.FC = () => {
-  const { fps } = useVideoConfig();
-
   return (
     <AbsoluteFill style={{ backgroundColor: "#070b0f" }}>
       <Part4Visuals />
@@ -100,16 +79,10 @@ export const Part4: React.FC = () => {
         volume={0.96}
       />
 
-      {PART4_SFX.map((sfx) => (
-        <Sequence
-          key={`${sfx.frame}-${sfx.src}`}
-          from={sfx.frame}
-          durationInFrames={Math.round(1.5 * fps)}
-          layout="none"
-        >
-          <Audio src={staticFile(sfx.src)} volume={sfx.volume} />
-        </Sequence>
-      ))}
+      <BackgroundMusic
+        durationInFrames={PART4_DURATION_FRAMES}
+        fadeInFrames={10}
+      />
     </AbsoluteFill>
   );
 };

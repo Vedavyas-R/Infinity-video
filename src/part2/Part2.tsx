@@ -1,6 +1,7 @@
 import React from "react";
 import { Audio } from "@remotion/media";
 import { AbsoluteFill, Sequence, staticFile, useVideoConfig } from "remotion";
+import { BackgroundMusic } from "../components/BackgroundMusic";
 import {
   P2Beat1TitleCard,
   P2Beat2GodHoldingHeart,
@@ -18,28 +19,6 @@ import {
 
 export const PART2_START_FRAME = 7907;
 export const PART2_DURATION_FRAMES = 2070;
-
-export const PART2_SFX: ReadonlyArray<{
-  frame: number;
-  src: string;
-  volume: number;
-}> = [
-  { frame: 4, src: "sfx/seal_stamp.wav", volume: 0.16 },
-  { frame: 77, src: "sfx/whoosh_glide.wav", volume: 0.15 },
-  { frame: 148, src: "sfx/sonar_tick.wav", volume: 0.14 },
-  { frame: 231, src: "sfx/shimmer_chime.wav", volume: 0.16 },
-  { frame: 317, src: "sfx/whoosh_glide.wav", volume: 0.15 },
-  { frame: 435, src: "sfx/seal_stamp.wav", volume: 0.18 },
-  { frame: 476, src: "sfx/shimmer_chime.wav", volume: 0.16 },
-  { frame: 678, src: "sfx/whoosh_glide.wav", volume: 0.15 },
-  { frame: 938, src: "sfx/sonar_tick.wav", volume: 0.15 },
-  { frame: 1081, src: "sfx/seal_stamp.wav", volume: 0.16 },
-  { frame: 1201, src: "sfx/shimmer_chime.wav", volume: 0.17 },
-  { frame: 1416, src: "sfx/shimmer_chime.wav", volume: 0.16 },
-  { frame: 1563, src: "sfx/whoosh_glide.wav", volume: 0.16 },
-  { frame: 1788, src: "sfx/sonar_tick.wav", volume: 0.14 },
-  { frame: 1969, src: "sfx/seal_stamp.wav", volume: 0.17 },
-];
 
 export const Part2Visuals: React.FC = () => {
   const { fps } = useVideoConfig();
@@ -88,8 +67,6 @@ export const Part2Visuals: React.FC = () => {
 };
 
 export const Part2: React.FC = () => {
-  const { fps } = useVideoConfig();
-
   return (
     <AbsoluteFill style={{ backgroundColor: "#070b0f" }}>
       <Part2Visuals />
@@ -102,16 +79,10 @@ export const Part2: React.FC = () => {
         volume={0.96}
       />
 
-      {PART2_SFX.map((sfx) => (
-        <Sequence
-          key={`${sfx.frame}-${sfx.src}`}
-          from={sfx.frame}
-          durationInFrames={Math.round(1.5 * fps)}
-          layout="none"
-        >
-          <Audio src={staticFile(sfx.src)} volume={sfx.volume} />
-        </Sequence>
-      ))}
+      <BackgroundMusic
+        durationInFrames={PART2_DURATION_FRAMES}
+        fadeInFrames={10}
+      />
     </AbsoluteFill>
   );
 };

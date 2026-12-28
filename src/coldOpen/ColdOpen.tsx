@@ -19,24 +19,6 @@ import {
 
 export const COLD_OPEN_DURATION_FRAMES = 1495;
 
-export const COLD_OPEN_SFX: ReadonlyArray<{
-  frame: number;
-  src: string;
-  volume: number;
-}> = [
-  { frame: 6, src: "sfx/whoosh_glide.wav", volume: 0.15 },
-  { frame: 196, src: "sfx/sonar_tick.wav", volume: 0.15 },
-  { frame: 232, src: "sfx/seal_stamp.wav", volume: 0.16 },
-  { frame: 304, src: "sfx/whoosh_glide.wav", volume: 0.15 },
-  { frame: 370, src: "sfx/seal_stamp.wav", volume: 0.18 },
-  { frame: 526, src: "sfx/shimmer_chime.wav", volume: 0.16 },
-  { frame: 794, src: "sfx/sonar_tick.wav", volume: 0.15 },
-  { frame: 878, src: "sfx/whoosh_glide.wav", volume: 0.17 },
-  { frame: 1016, src: "sfx/sonar_tick.wav", volume: 0.14 },
-  { frame: 1185, src: "sfx/shimmer_chime.wav", volume: 0.16 },
-  { frame: 1390, src: "sfx/seal_stamp.wav", volume: 0.17 },
-];
-
 export const ColdOpenVisuals: React.FC = () => {
   const { fps } = useVideoConfig();
 
@@ -86,8 +68,6 @@ export const ColdOpenVisuals: React.FC = () => {
 };
 
 export const ColdOpen: React.FC = () => {
-  const { fps } = useVideoConfig();
-
   return (
     <AbsoluteFill style={{ backgroundColor: "#070b0f" }}>
       <ColdOpenVisuals />
@@ -98,18 +78,6 @@ export const ColdOpen: React.FC = () => {
         durationInFrames={COLD_OPEN_DURATION_FRAMES}
         volume={0.96}
       />
-
-      {/* Crisp beat SFX */}
-      {COLD_OPEN_SFX.map((sfx) => (
-        <Sequence
-          key={`${sfx.frame}-${sfx.src}`}
-          from={sfx.frame}
-          durationInFrames={Math.round(1.5 * fps)}
-          layout="none"
-        >
-          <Audio src={staticFile(sfx.src)} volume={sfx.volume} />
-        </Sequence>
-      ))}
     </AbsoluteFill>
   );
 };

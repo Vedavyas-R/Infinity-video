@@ -1,6 +1,7 @@
 import React from "react";
 import { Audio } from "@remotion/media";
 import { AbsoluteFill, Sequence, staticFile, useVideoConfig } from "remotion";
+import { BackgroundMusic } from "../components/BackgroundMusic";
 import {
   P5Beat1TitleCard,
   P5Beat2TimeJump,
@@ -19,25 +20,6 @@ import {
 
 export const PART5_START_FRAME = 1495;
 export const PART5_DURATION_FRAMES = 2159;
-
-export const PART5_SFX: ReadonlyArray<{
-  frame: number;
-  src: string;
-  volume: number;
-}> = [
-  { frame: 4, src: "sfx/seal_stamp.wav", volume: 0.16 },
-  { frame: 92, src: "sfx/whoosh_glide.wav", volume: 0.15 },
-  { frame: 170, src: "sfx/sonar_tick.wav", volume: 0.16 },
-  { frame: 346, src: "sfx/whoosh_glide.wav", volume: 0.14 },
-  { frame: 465, src: "sfx/sonar_tick.wav", volume: 0.14 },
-  { frame: 688, src: "sfx/whoosh_glide.wav", volume: 0.15 },
-  { frame: 770, src: "sfx/shimmer_chime.wav", volume: 0.16 },
-  { frame: 1138, src: "sfx/sonar_tick.wav", volume: 0.14 },
-  { frame: 1338, src: "sfx/seal_stamp.wav", volume: 0.17 },
-  { frame: 1546, src: "sfx/whoosh_glide.wav", volume: 0.14 },
-  { frame: 1895, src: "sfx/shimmer_chime.wav", volume: 0.17 },
-  { frame: 2010, src: "sfx/seal_stamp.wav", volume: 0.18 },
-];
 
 export const Part5Visuals: React.FC = () => {
   const { fps } = useVideoConfig();
@@ -89,8 +71,6 @@ export const Part5Visuals: React.FC = () => {
 };
 
 export const Part5: React.FC = () => {
-  const { fps } = useVideoConfig();
-
   return (
     <AbsoluteFill style={{ backgroundColor: "#070b0f" }}>
       <Part5Visuals />
@@ -103,16 +83,7 @@ export const Part5: React.FC = () => {
         volume={0.96}
       />
 
-      {PART5_SFX.map((sfx) => (
-        <Sequence
-          key={`${sfx.frame}-${sfx.src}`}
-          from={sfx.frame}
-          durationInFrames={Math.round(1.5 * fps)}
-          layout="none"
-        >
-          <Audio src={staticFile(sfx.src)} volume={sfx.volume} />
-        </Sequence>
-      ))}
+      <BackgroundMusic durationInFrames={PART5_DURATION_FRAMES} />
     </AbsoluteFill>
   );
 };
