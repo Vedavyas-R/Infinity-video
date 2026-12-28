@@ -1,5 +1,6 @@
 import { Composition, Folder } from "remotion";
 import { ColdOpen, COLD_OPEN_DURATION_FRAMES } from "./coldOpen/ColdOpen";
+import { Part5, PART5_DURATION_FRAMES } from "./part5/Part5";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -8,6 +9,14 @@ export const RemotionRoot: React.FC = () => {
         id="SecretWars-ColdOpen"
         component={ColdOpen}
         durationInFrames={COLD_OPEN_DURATION_FRAMES}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="SecretWars-Part5"
+        component={Part5}
+        durationInFrames={PART5_DURATION_FRAMES}
         fps={30}
         width={1920}
         height={1080}

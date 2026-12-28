@@ -2,8 +2,9 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Player, type PlayerRef } from "@remotion/player";
 import { staticFile } from "remotion";
 import { ColdOpen, COLD_OPEN_DURATION_FRAMES } from "../coldOpen/ColdOpen";
+import { Part5, PART5_DURATION_FRAMES } from "../part5/Part5";
 
-const COLD_OPEN_PRELOAD_ASSETS = [
+const PRELOAD_ASSETS = [
   "images/cold_doom_throne.jpg",
   "images/cold_doom_real.jpg",
   "images/cold_thor_real.jpg",
@@ -15,12 +16,24 @@ const COLD_OPEN_PRELOAD_ASSETS = [
   "images/cold_survivors_real.jpg",
   "images/cold_magic_vault.jpg",
   "images/cold_pod_crash.jpg",
+  "images/part5_new_earth_reset.jpg",
   "images/captives/scarlet_witch.jpg",
   "images/captives/doctor_strange.jpg",
   "images/captives/spider_man.jpg",
   "images/captives/hulk.jpg",
   "images/captives/captain_marvel.jpg",
   "images/captives/monica_rambeau.jpg",
+  "images/part5/young_franklin.jpg",
+  "images/part5/noah_jupe.jpg",
+  "images/part5/sue_storm.jpg",
+  "images/part5/ben_grimm.jpg",
+  "images/part5/reed_richards.jpg",
+  "images/part5/vision.jpg",
+  "images/part5/russos_doom.jpg",
+  "images/part5/kevin_feige.jpg",
+  "images/part5/xmen_2028.jpg",
+  "images/part5/ghostrider_2028.jpg",
+  "images/part5/blackpanther_2028.jpg",
 ];
 
 type ChapterId = "cold-open" | "part-5" | "part-4" | "part-3" | "part-2" | "part-1";
@@ -68,9 +81,23 @@ const CHAPTERS: ChapterConfig[] = [
     badge: "05",
     title: "Ten-Year Jump & Vault",
     subtitle: "Noah Jupe / Franklin & Scarlet Witch (0:50 – 2:01)",
-    ready: false,
-    durationInFrames: 2159,
-    beats: [],
+    ready: true,
+    durationInFrames: PART5_DURATION_FRAMES,
+    component: Part5,
+    beats: [
+      { label: "#05 Title", time: "0:00", frame: 0 },
+      { label: "10-Year Time Jump", time: "0:03", frame: 92 },
+      { label: "Franklin Grown Up", time: "0:11", frame: 346 },
+      { label: "Doom's Royal Court", time: "0:15", frame: 465 },
+      { label: "Magic Stasis Roster", time: "0:25", frame: 770 },
+      { label: "Power Batteries", time: "0:32", frame: 975 },
+      { label: "Noah Jupe Call Sheet", time: "0:38", frame: 1138 },
+      { label: "Russo & Wanda", time: "0:46", frame: 1384 },
+      { label: "Feige 2028 Reset", time: "0:51", frame: 1546 },
+      { label: "Strange & Vision", time: "0:59", frame: 1780 },
+      { label: "Shatter Battleworld", time: "1:03", frame: 1895 },
+      { label: "The Catch", time: "1:07", frame: 2010 },
+    ],
   },
   {
     id: "part-4",
@@ -111,11 +138,11 @@ const CHAPTERS: ChapterConfig[] = [
 ];
 
 export const App: React.FC = () => {
-  const [activeId, setActiveId] = useState<ChapterId>("cold-open");
+  const [activeId, setActiveId] = useState<ChapterId>("part-5");
   const playerRef = useRef<PlayerRef>(null);
 
   useEffect(() => {
-    const imgs = COLD_OPEN_PRELOAD_ASSETS.map((path) => {
+    const imgs = PRELOAD_ASSETS.map((path) => {
       const img = new Image();
       img.decoding = "async";
       img.src = staticFile(path);
