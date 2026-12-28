@@ -21,6 +21,7 @@ const COLD_OPEN_SFX: ReadonlyArray<{
 }> = [
   { frame: 6, src: "sfx/whoosh_glide.wav", volume: 0.15 },
   { frame: 196, src: "sfx/sonar_tick.wav", volume: 0.15 },
+  { frame: 232, src: "sfx/seal_stamp.wav", volume: 0.16 },
   { frame: 304, src: "sfx/whoosh_glide.wav", volume: 0.15 },
   { frame: 370, src: "sfx/seal_stamp.wav", volume: 0.18 },
   { frame: 526, src: "sfx/shimmer_chime.wav", volume: 0.16 },

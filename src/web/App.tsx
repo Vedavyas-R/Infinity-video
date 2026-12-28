@@ -32,7 +32,8 @@ const CHAPTERS: ChapterConfig[] = [
     component: ColdOpen,
     beats: [
       { label: "Doom's Throne", time: "0:00", frame: 0 },
-      { label: "Thor & Loki Fall", time: "0:06", frame: 196 },
+      { label: "Thor Fallen", time: "0:06", frame: 196 },
+      { label: "Loki's World Heart", time: "0:07", frame: 232 },
       { label: "Mjolnir Denied", time: "0:10", frame: 304 },
       { label: "Battleworld Fusion", time: "0:14", frame: 414 },
       { label: "Memory Wipe & Vault", time: "0:24", frame: 708 },

@@ -103,208 +103,128 @@ export const Beat1DoomThrone: React.FC = () => {
 };
 
 /* ============================================================================
- * BEAT 2 (f196..f304 | 6.53s..10.13s): Thor Fallen + World Heart Ripped Out
+ * BEAT 2 (f196..f304 | 6.53s..10.13s): Thor Fallen + Loki's World Heart Ripped
  * ============================================================================ */
 export const Beat2ThorLokiFall: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const heartLift = interpolate(frame, [35, 95], [0, -86], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.bezier(0.16, 1, 0.3, 1),
-  });
+  const isLokiPhase = frame >= 36;
 
-  const pulseOffset = interpolate(frame, [4, 42], [0, 460], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  if (!isLokiPhase) {
+    return (
+      <AbsoluteFill style={{ backgroundColor: PALETTE.bgDeep, overflow: "hidden" }}>
+        <Img
+          src={staticFile("images/cold_thor_fallen.jpg")}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            scale: `${interpolate(frame, [0, 36], [1.02, 1.08], {
+              extrapolateLeft: "clamp",
+              extrapolateRight: "clamp",
+            })}`,
+          }}
+        />
+        <AbsoluteFill
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(6,10,14,0.35) 0%, rgba(6,10,14,0.12) 50%, rgba(6,10,14,0.84) 100%)",
+          }}
+        />
+        <VignetteOverlay strength={0.72} />
+        <TopDossierBadge code="CASUALTY // 01" label="THOR ODINSON" accent={PALETTE.crimsonBright} />
 
+        <div
+          style={{
+            position: "absolute",
+            left: 84,
+            bottom: 92,
+            opacity: interpolate(frame, [2, 10], [0, 1], {
+              extrapolateLeft: "clamp",
+              extrapolateRight: "clamp",
+            }),
+            translate: `0px ${interpolate(frame, [2, 12], [20, 0], {
+              extrapolateLeft: "clamp",
+              extrapolateRight: "clamp",
+              easing: Easing.bezier(0.16, 1, 0.3, 1),
+            })}px`,
+          }}
+        >
+          <div style={{ fontFamily: FONT_MONO, fontSize: 22, color: PALETTE.crimsonBright, fontWeight: 700, letterSpacing: "0.16em" }}>
+            ODINFORCE EXTINGUISHED
+          </div>
+          <div style={{ fontFamily: FONT_DISPLAY, fontSize: 82, color: PALETTE.textPrimary, letterSpacing: "0.04em", lineHeight: 0.98 }}>
+            THOR IS GONE
+          </div>
+        </div>
+      </AbsoluteFill>
+    );
+  }
+
+  const lf = frame - 36;
   return (
     <AbsoluteFill style={{ backgroundColor: PALETTE.bgDeep, overflow: "hidden" }}>
-      <BlueprintGridBackdrop accent={PALETTE.crimson} opacity={0.12} />
-      <VignetteOverlay strength={0.68} />
-      <TopDossierBadge code="CASUALTY LOG" label="ASGARD & YGGDRASIL" accent={PALETTE.crimsonBright} />
+      <Img
+        src={staticFile("images/cold_loki_worldheart.jpg")}
+        style={{
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          scale: `${interpolate(lf, [0, 72], [1.01, 1.09], {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+          })}`,
+        }}
+      />
+      <AbsoluteFill
+        style={{
+          background:
+            "linear-gradient(90deg, rgba(6,10,14,0.82) 0%, rgba(6,10,14,0.22) 48%, rgba(6,10,14,0.2) 100%)",
+        }}
+      />
+      <RisingEmbers colorMode="emerald" />
+      <VignetteOverlay strength={0.7} />
+      <TopDossierBadge code="YGGDRASIL BREACH" label="GOD OF STORIES // LOKI" accent={PALETTE.emeraldBright} />
 
       <div
         style={{
           position: "absolute",
-          inset: "150px 84px 96px 84px",
+          left: 84,
+          bottom: 92,
           display: "flex",
-          flexDirection: "row",
-          gap: 44,
+          flexDirection: "column",
+          alignItems: "flex-start",
+          gap: 16,
         }}
       >
-        {/* Left Panel: Thor */}
         <div
           style={{
-            flex: 1,
-            backgroundColor: PALETTE.bgPanel,
-            border: `2px solid ${PALETTE.crimsonBright}88`,
-            padding: "42px 44px",
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "space-between",
-            boxShadow: "0 20px 50px rgba(0,0,0,0.65)",
-            opacity: interpolate(frame, [0, 0.25 * fps], [0, 1], {
+            fontFamily: FONT_DISPLAY,
+            fontSize: 72,
+            lineHeight: 0.98,
+            color: PALETTE.textPrimary,
+            textShadow: "0 10px 30px rgba(0,0,0,0.85)",
+            opacity: interpolate(lf, [2, 12], [0, 1], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
             }),
-            translate: `${interpolate(frame, [0, 0.3 * fps], [-32, 0], {
+            translate: `0px ${interpolate(lf, [2, 14], [22, 0], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
               easing: Easing.bezier(0.16, 1, 0.3, 1),
-            })}px 0px`,
+            })}px`,
           }}
         >
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <span style={{ fontFamily: FONT_MONO, fontSize: 22, color: PALETTE.crimsonBright, fontWeight: 700 }}>
-              SUBJECT // THOR ODINSON
-            </span>
-            <span
-              style={{
-                fontFamily: FONT_MONO,
-                fontSize: 18,
-                padding: "6px 14px",
-                backgroundColor: "rgba(239, 68, 68, 0.18)",
-                border: `1px solid ${PALETTE.crimsonBright}`,
-                color: PALETTE.crimsonBright,
-                fontWeight: 700,
-              }}
-            >
-              STATUS: GONE
-            </span>
-          </div>
-
-          <svg viewBox="0 0 540 280" style={{ width: "100%", height: 290 }}>
-            <defs>
-              <linearGradient id="hammer-metal" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#64748b" />
-                <stop offset="50%" stopColor="#1e293b" />
-                <stop offset="100%" stopColor="#0f172a" />
-              </linearGradient>
-              <radialGradient id="crimson-aura" cx="50%" cy="45%" r="50%">
-                <stop offset="0%" stopColor={PALETTE.crimsonBright} stopOpacity="0.24" />
-                <stop offset="100%" stopColor={PALETTE.crimsonBright} stopOpacity="0" />
-              </radialGradient>
-            </defs>
-            <circle cx="270" cy="106" r="105" fill="url(#crimson-aura)" />
-            {/* Detailed War-Hammer Emblem */}
-            <g transform="translate(270, 96)">
-              <polygon
-                points="-64,-44 64,-44 74,-26 74,10 64,26 -64,26 -74,10 -74,-26"
-                fill="url(#hammer-metal)"
-                stroke={PALETTE.crimsonBright}
-                strokeWidth="3.5"
-              />
-              <line x1="-46" y1="-44" x2="-46" y2="26" stroke="rgba(251, 113, 133, 0.45)" strokeWidth="2.5" />
-              <line x1="46" y1="-44" x2="46" y2="26" stroke="rgba(251, 113, 133, 0.45)" strokeWidth="2.5" />
-              <path d="M -18 -20 L 0 -30 L 18 -20 M 0 -30 L 0 12" stroke={PALETTE.crimsonBright} strokeWidth="2.5" fill="none" opacity="0.65" />
-              <rect x="-12" y="26" width="24" height="72" rx="4" fill="#334155" stroke={PALETTE.crimsonBright} strokeWidth="3" />
-              <line x1="-12" y1="44" x2="12" y2="52" stroke="#0f172a" strokeWidth="3" />
-              <line x1="-12" y1="62" x2="12" y2="70" stroke="#0f172a" strokeWidth="3" />
-              <line x1="-12" y1="80" x2="12" y2="88" stroke="#0f172a" strokeWidth="3" />
-              <line x1="-96" y1="-62" x2="96" y2="88" stroke={PALETTE.crimsonBright} strokeWidth="6" strokeLinecap="round" />
-            </g>
-            {/* Flatline ECG */}
-            <path
-              d="M 20 242 L 135 242 L 155 212 L 178 265 L 204 195 L 228 242 L 520 242"
-              fill="none"
-              stroke="rgba(251, 113, 133, 0.22)"
-              strokeWidth="4"
-            />
-            <path
-              d="M 20 242 L 135 242 L 155 212 L 178 265 L 204 195 L 228 242 L 520 242"
-              fill="none"
-              stroke={PALETTE.crimsonBright}
-              strokeWidth="5"
-              strokeDasharray="560"
-              strokeDashoffset={Math.max(0, 560 - pulseOffset * 1.25)}
-            />
-          </svg>
-
-          <div style={{ fontFamily: FONT_DISPLAY, fontSize: 56, color: PALETTE.textPrimary, letterSpacing: "0.04em" }}>
-            ODINFORCE EXTINGUISHED
-          </div>
+          LOKI&apos;S <span style={{ color: PALETTE.gold }}>WORLD HEART</span>
         </div>
 
-        {/* Right Panel: Loki & World Tree */}
-        <div
-          style={{
-            flex: 1,
-            backgroundColor: PALETTE.bgPanel,
-            border: `2px solid ${PALETTE.emeraldBright}88`,
-            padding: "42px 44px",
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "space-between",
-            boxShadow: "0 20px 50px rgba(0,0,0,0.65)",
-            opacity: interpolate(frame, [28, 38], [0.18, 1], {
-              extrapolateLeft: "clamp",
-              extrapolateRight: "clamp",
-            }),
-            translate: `${interpolate(frame, [28, 42], [36, 0], {
-              extrapolateLeft: "clamp",
-              extrapolateRight: "clamp",
-              easing: Easing.bezier(0.16, 1, 0.3, 1),
-            })}px 0px`,
-          }}
-        >
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <span style={{ fontFamily: FONT_MONO, fontSize: 22, color: PALETTE.emeraldBright, fontWeight: 700 }}>
-              TARGET // YGGDRASIL CORE
-            </span>
-            <span
-              style={{
-                fontFamily: FONT_MONO,
-                fontSize: 18,
-                padding: "6px 14px",
-                backgroundColor: "rgba(16, 185, 129, 0.16)",
-                border: `1px solid ${PALETTE.emeraldBright}`,
-                color: PALETTE.gold,
-                fontWeight: 700,
-              }}
-            >
-              HEART EXTRACTED
-            </span>
-          </div>
-
-          <svg viewBox="0 0 540 280" style={{ width: "100%", height: 290 }}>
-            <defs>
-              <radialGradient id="ygg-aura" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor={PALETTE.emeraldBright} stopOpacity="0.22" />
-                <stop offset="100%" stopColor={PALETTE.emeraldBright} stopOpacity="0" />
-              </radialGradient>
-            </defs>
-            <circle cx="270" cy="145" r="130" fill="url(#ygg-aura)" />
-            {/* Organic Yggdrasil Trunk, Canopy & Roots */}
-            <g stroke={PALETTE.emeraldBright} fill="none" strokeLinecap="round">
-              <path d="M 270 250 C 262 205 266 175 270 112" strokeWidth="11" opacity="0.9" />
-              <path d="M 270 170 C 228 150 185 118 125 84" strokeWidth="5" opacity="0.85" />
-              <path d="M 270 162 C 314 140 358 112 420 80" strokeWidth="5" opacity="0.85" />
-              <path d="M 270 132 C 242 98 214 68 176 38" strokeWidth="4" opacity="0.75" />
-              <path d="M 270 132 C 302 96 330 68 368 40" strokeWidth="4" opacity="0.75" />
-              <path d="M 218 128 C 204 102 182 88 152 74" strokeWidth="2.5" opacity="0.55" />
-              <path d="M 326 122 C 344 98 368 82 396 68" strokeWidth="2.5" opacity="0.55" />
-              <path d="M 270 245 C 232 254 185 266 132 272" strokeWidth="4.5" opacity="0.65" />
-              <path d="M 270 245 C 308 254 358 266 410 272" strokeWidth="4.5" opacity="0.65" />
-              <path d="M 270 248 C 258 262 246 270 228 276" strokeWidth="3" opacity="0.5" />
-              <path d="M 270 248 C 282 262 296 270 314 276" strokeWidth="3" opacity="0.5" />
-            </g>
-            {/* Empty Socket */}
-            <circle cx="270" cy="148" r="24" fill="#070b0f" stroke={PALETTE.crimsonBright} strokeWidth="3" strokeDasharray="6 4" />
-            {/* Extracted World Heart */}
-            <g transform={`translate(270, ${148 + heartLift})`}>
-              <circle cx="0" cy="0" r="32" fill="rgba(250, 204, 21, 0.25)" />
-              <circle cx="0" cy="0" r="18" fill={PALETTE.gold} stroke="#ffffff" strokeWidth="3" />
-              <line x1="0" y1="28" x2="0" y2={Math.max(28, -heartLift)} stroke={PALETTE.gold} strokeWidth="3" strokeDasharray="5 5" />
-            </g>
-          </svg>
-
-          <div style={{ fontFamily: FONT_DISPLAY, fontSize: 56, color: PALETTE.textPrimary, letterSpacing: "0.04em" }}>
-            LOKI&apos;S WORLD HEART STOLEN
-          </div>
-        </div>
+        <KineticStamp
+          text="EXTRACTED FROM YGGDRASIL"
+          color={PALETTE.emeraldBright}
+          delayFrames={Math.round(0.45 * fps)}
+          rotateDeg={-2}
+        />
       </div>
     </AbsoluteFill>
   );
