@@ -4,6 +4,7 @@ import { staticFile } from "remotion";
 import { ColdOpen, COLD_OPEN_DURATION_FRAMES } from "../coldOpen/ColdOpen";
 import { Part5, PART5_DURATION_FRAMES } from "../part5/Part5";
 import { Part4, PART4_DURATION_FRAMES } from "../part4/Part4";
+import { Part3, PART3_DURATION_FRAMES } from "../part3/Part3";
 
 const PRELOAD_ASSETS = [
   "images/cold_doom_throne.jpg",
@@ -45,6 +46,27 @@ const PRELOAD_ASSETS = [
   "images/part4/kang_conqueror.jpg",
   "images/part4/tva_yggdrasil_hand.jpg",
   "images/part4/tva_card_pair.jpg",
+  "images/part3/acdc_concert.jpg",
+  "images/part3/acdc_back_in_black.jpg",
+  "images/part3/ironman_616.jpg",
+  "images/part3/tony_endgame.jpg",
+  "images/part3/doom_witches.jpg",
+  "images/part3/ironman_graveyard.jpg",
+  "images/part3/im_empty_suit.jpg",
+  "images/part3/tony_retired_helmet.jpg",
+  "images/part3/stark_tower.jpg",
+  "images/part3/tony_cave_arc.jpg",
+  "images/part3/tony_cave_hammer.jpg",
+  "images/part3/red_hulk_dino.jpg",
+  "images/part3/devil_dino_comic.jpg",
+  "images/part3/jean_grey_sadie.jpg",
+  "images/part3/strange_spell.jpg",
+  "images/part3/joe_russo.jpg",
+  "images/part3/trio_rdj.jpg",
+  "images/part3/trio_chris.jpg",
+  "images/part3/trio_tom.jpg",
+  "images/part3/ironman_doom_split.jpg",
+  "images/part3/trojan_horse.jpg",
 ];
 
 type ChapterId = "cold-open" | "part-5" | "part-4" | "part-3" | "part-2" | "part-1";
@@ -138,9 +160,26 @@ const CHAPTERS: ChapterConfig[] = [
     badge: "03",
     title: "Earth-1438 Life Raft",
     subtitle: "Stark Solutions & Nomad (3:10 – 4:23)",
-    ready: false,
-    durationInFrames: 2196,
-    beats: [],
+    ready: true,
+    durationInFrames: PART3_DURATION_FRAMES,
+    component: Part3,
+    beats: [
+      { label: "#03 Title", time: "0:00", frame: 0 },
+      { label: "Past The Spell", time: "0:03", frame: 101 },
+      { label: "AC/DC Cue", time: "0:06", frame: 192 },
+      { label: "Not Earth-616", time: "0:11", frame: 324 },
+      { label: "Earth-1438 Variant", time: "0:15", frame: 454 },
+      { label: "Starks Buried", time: "0:18", frame: 549 },
+      { label: "Quit Iron Man", time: "0:23", frame: 684 },
+      { label: "Stark Solutions", time: "0:26", frame: 788 },
+      { label: "Memories Intact", time: "0:32", frame: 957 },
+      { label: "2008 Cave Parallel", time: "0:36", frame: 1088 },
+      { label: "Helios & Red Hulks", time: "0:42", frame: 1254 },
+      { label: "Spidey & Jean Grey", time: "0:47", frame: 1410 },
+      { label: "Joe Russo Hint", time: "0:56", frame: 1672 },
+      { label: "Secret Wars Trio", time: "1:01", frame: 1821 },
+      { label: "Trojan Horse Twist", time: "1:07", frame: 2024 },
+    ],
   },
   {
     id: "part-2",
@@ -163,7 +202,7 @@ const CHAPTERS: ChapterConfig[] = [
 ];
 
 export const App: React.FC = () => {
-  const [activeId, setActiveId] = useState<ChapterId>("part-4");
+  const [activeId, setActiveId] = useState<ChapterId>("part-3");
   const playerRef = useRef<PlayerRef>(null);
 
   useEffect(() => {
