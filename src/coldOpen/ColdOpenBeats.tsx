@@ -13,83 +13,89 @@ import {
   BlueprintGridBackdrop,
   KineticStamp,
   RisingEmbers,
-  TopDossierBadge,
   VignetteOverlay,
 } from "../components/ForensicHud";
 
 /* ============================================================================
- * BEAT 1 (f0..f196 | 0.00s..6.53s): Broken Worlds -> Real Doctor Doom
+ * BEAT 1A (f0..f105 | 0.00s..3.50s): Ashes of the Multiverse / Broken Worlds
  * ============================================================================ */
-export const Beat1DoomThrone: React.FC = () => {
+export const Beat1aThrone: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const zoom = interpolate(frame, [0, 105], [1.02, 1.08], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
 
-  const isDoomFace = frame >= 105;
+  return (
+    <AbsoluteFill style={{ backgroundColor: PALETTE.bgDeep, overflow: "hidden" }}>
+      <Img
+        src={staticFile("images/cold_doom_throne.jpg")}
+        style={{
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          willChange: "transform",
+          transform: `scale(${zoom}) translateZ(0)`,
+        }}
+      />
+      <AbsoluteFill
+        style={{
+          background:
+            "linear-gradient(90deg, rgba(6, 10, 14, 0.84) 0%, rgba(6, 10, 14, 0.35) 52%, rgba(6, 10, 14, 0.12) 100%)",
+        }}
+      />
+      <RisingEmbers colorMode="mixed" />
+      <VignetteOverlay strength={0.74} />
 
-  if (!isDoomFace) {
-    return (
-      <AbsoluteFill style={{ backgroundColor: PALETTE.bgDeep, overflow: "hidden" }}>
-        <Img
-          src={staticFile("images/cold_doom_throne.jpg")}
+      <div style={{ position: "absolute", left: 84, bottom: 112, maxWidth: 820 }}>
+        <div
           style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            scale: `${interpolate(frame, [0, 105], [1.02, 1.08], {
+            fontFamily: FONT_MONO,
+            fontSize: 24,
+            fontWeight: 700,
+            letterSpacing: "0.2em",
+            color: PALETTE.emeraldBright,
+            marginBottom: 14,
+            opacity: interpolate(frame, [0.35 * fps, 0.9 * fps], [0, 1], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
-            })}`,
+            }),
           }}
-        />
-        <AbsoluteFill
-          style={{
-            background:
-              "linear-gradient(90deg, rgba(6, 10, 14, 0.84) 0%, rgba(6, 10, 14, 0.35) 52%, rgba(6, 10, 14, 0.12) 100%)",
-          }}
-        />
-        <RisingEmbers colorMode="mixed" />
-        <VignetteOverlay strength={0.74} />
-        <TopDossierBadge code="CASE 00" label="DOOMSDAY AFTERMATH" accent={PALETTE.emeraldBright} />
-
-        <div style={{ position: "absolute", left: 84, bottom: 118, maxWidth: 820 }}>
-          <div
-            style={{
-              fontFamily: FONT_MONO,
-              fontSize: 24,
-              fontWeight: 700,
-              letterSpacing: "0.2em",
-              color: PALETTE.emeraldBright,
-              marginBottom: 14,
-              opacity: interpolate(frame, [0.35 * fps, 0.9 * fps], [0, 1], {
-                extrapolateLeft: "clamp",
-                extrapolateRight: "clamp",
-              }),
-            }}
-          >
-            ASHES OF THE MULTIVERSE
-          </div>
-          <div
-            style={{
-              fontFamily: FONT_DISPLAY,
-              fontSize: 84,
-              lineHeight: 0.98,
-              fontWeight: 700,
-              color: PALETTE.textPrimary,
-              textShadow: "0 12px 34px rgba(0,0,0,0.85)",
-              opacity: interpolate(frame, [0.6 * fps, 1.1 * fps], [0, 1], {
-                extrapolateLeft: "clamp",
-                extrapolateRight: "clamp",
-              }),
-            }}
-          >
-            BROKEN WORLDS
-          </div>
+        >
+          ASHES OF THE MULTIVERSE
         </div>
-      </AbsoluteFill>
-    );
-  }
+        <div
+          style={{
+            fontFamily: FONT_DISPLAY,
+            fontSize: 84,
+            lineHeight: 0.98,
+            fontWeight: 700,
+            color: PALETTE.textPrimary,
+            textShadow: "0 12px 34px rgba(0,0,0,0.85)",
+            opacity: interpolate(frame, [0.6 * fps, 1.1 * fps], [0, 1], {
+              extrapolateLeft: "clamp",
+              extrapolateRight: "clamp",
+            }),
+          }}
+        >
+          BROKEN WORLDS
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
 
-  const df = frame - 105;
+/* ============================================================================
+ * BEAT 1B (f105..f196 | 3.50s..6.53s): Real Doctor Doom
+ * ============================================================================ */
+export const Beat1bDoom: React.FC = () => {
+  const frame = useCurrentFrame();
+  const zoom = interpolate(frame, [0, 91], [1.01, 1.07], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
   return (
     <AbsoluteFill style={{ backgroundColor: PALETTE.bgDeep, overflow: "hidden" }}>
       <Img
@@ -99,36 +105,33 @@ export const Beat1DoomThrone: React.FC = () => {
           height: "100%",
           objectFit: "cover",
           objectPosition: "50% 25%",
-          scale: `${interpolate(df, [0, 91], [1.01, 1.07], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-          })}`,
+          willChange: "transform",
+          transform: `scale(${zoom}) translateZ(0)`,
         }}
       />
       <AbsoluteFill
         style={{
           background:
-            "linear-gradient(180deg, rgba(6, 10, 14, 0.35) 0%, rgba(6, 10, 14, 0.1) 45%, rgba(6, 10, 14, 0.88) 100%)",
+            "linear-gradient(180deg, rgba(6, 10, 14, 0.25) 0%, rgba(6, 10, 14, 0.08) 45%, rgba(6, 10, 14, 0.88) 100%)",
         }}
       />
       <RisingEmbers colorMode="emerald" />
       <VignetteOverlay strength={0.72} />
-      <TopDossierBadge code="RULER // EARTH-828" label="VICTOR VON DOOM" accent={PALETTE.emeraldBright} />
 
       <div
         style={{
           position: "absolute",
           left: 84,
           bottom: 92,
-          opacity: interpolate(df, [0, 10], [0, 1], {
+          opacity: interpolate(frame, [0, 10], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
           }),
-          translate: `0px ${interpolate(df, [0, 12], [20, 0], {
+          transform: `translate3d(0px, ${interpolate(frame, [0, 12], [20, 0], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
             easing: Easing.bezier(0.16, 1, 0.3, 1),
-          })}px`,
+          })}px, 0px)`,
         }}
       >
         <div
@@ -150,82 +153,97 @@ export const Beat1DoomThrone: React.FC = () => {
 };
 
 /* ============================================================================
- * BEAT 2 (f196..f304 | 6.53s..10.13s): Real Thor Fallen + Real Loki World Heart
+ * BEAT 2A (f196..f232 | 6.53s..7.73s): Real Thor Fallen
  * ============================================================================ */
-export const Beat2ThorLokiFall: React.FC = () => {
+export const Beat2aThor: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const zoom = interpolate(frame, [0, 36], [1.02, 1.08], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const dimFade = interpolate(frame, [8, 34], [0.18, 0.56], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
 
-  const isLokiPhase = frame >= 36;
+  return (
+    <AbsoluteFill style={{ backgroundColor: PALETTE.bgDeep, overflow: "hidden" }}>
+      <Img
+        src={staticFile("images/cold_thor_real.jpg")}
+        style={{
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          objectPosition: "50% 25%",
+          willChange: "transform",
+          transform: `scale(${zoom}) translateZ(0)`,
+        }}
+      />
+      <AbsoluteFill
+        style={{
+          backgroundColor: `rgba(8, 12, 18, ${dimFade})`,
+        }}
+      />
+      <AbsoluteFill
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(6,10,14,0.25) 0%, rgba(6,10,14,0.12) 50%, rgba(6,10,14,0.88) 100%)",
+        }}
+      />
+      <VignetteOverlay strength={0.74} />
 
-  if (!isLokiPhase) {
-    const fadeGray = interpolate(frame, [10, 34], [0.1, 0.72], {
-      extrapolateLeft: "clamp",
-      extrapolateRight: "clamp",
-    });
-
-    return (
-      <AbsoluteFill style={{ backgroundColor: PALETTE.bgDeep, overflow: "hidden" }}>
-        <Img
-          src={staticFile("images/cold_thor_real.jpg")}
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            objectPosition: "50% 25%",
-            filter: `grayscale(${fadeGray}) contrast(1.08)`,
-            scale: `${interpolate(frame, [0, 36], [1.02, 1.08], {
-              extrapolateLeft: "clamp",
-              extrapolateRight: "clamp",
-            })}`,
-          }}
-        />
-        <AbsoluteFill
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(6,10,14,0.3) 0%, rgba(6,10,14,0.12) 50%, rgba(6,10,14,0.88) 100%)",
-          }}
-        />
-        <VignetteOverlay strength={0.74} />
-        <TopDossierBadge code="CASUALTY // 01" label="THOR ODINSON" accent={PALETTE.crimsonBright} />
-
+      <div
+        style={{
+          position: "absolute",
+          left: 84,
+          bottom: 92,
+          opacity: interpolate(frame, [2, 10], [0, 1], {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+          }),
+          transform: `translate3d(0px, ${interpolate(frame, [2, 12], [20, 0], {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+            easing: Easing.bezier(0.16, 1, 0.3, 1),
+          })}px, 0px)`,
+        }}
+      >
         <div
           style={{
-            position: "absolute",
-            left: 84,
-            bottom: 92,
-            opacity: interpolate(frame, [2, 10], [0, 1], {
-              extrapolateLeft: "clamp",
-              extrapolateRight: "clamp",
-            }),
-            translate: `0px ${interpolate(frame, [2, 12], [20, 0], {
-              extrapolateLeft: "clamp",
-              extrapolateRight: "clamp",
-              easing: Easing.bezier(0.16, 1, 0.3, 1),
-            })}px`,
+            fontFamily: FONT_MONO,
+            fontSize: 22,
+            color: PALETTE.crimsonBright,
+            fontWeight: 700,
+            letterSpacing: "0.16em",
           }}
         >
-          <div style={{ fontFamily: FONT_MONO, fontSize: 22, color: PALETTE.crimsonBright, fontWeight: 700, letterSpacing: "0.16em" }}>
-            ODINFORCE EXTINGUISHED
-          </div>
-          <div style={{ fontFamily: FONT_DISPLAY, fontSize: 82, color: PALETTE.textPrimary, letterSpacing: "0.04em", lineHeight: 0.98 }}>
-            THOR IS GONE
-          </div>
+          ODINFORCE EXTINGUISHED
         </div>
-      </AbsoluteFill>
-    );
-  }
+        <div
+          style={{
+            fontFamily: FONT_DISPLAY,
+            fontSize: 82,
+            color: PALETTE.textPrimary,
+            letterSpacing: "0.04em",
+            lineHeight: 0.98,
+          }}
+        >
+          THOR IS GONE
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
 
-  const lf = frame - 36;
-  const pullX = interpolate(lf, [10, 62], [960, 1340], {
+/* ============================================================================
+ * BEAT 2B (f232..f304 | 7.73s..10.13s): Real Loki & Yggdrasil World Heart
+ * ============================================================================ */
+export const Beat2bLoki: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const zoom = interpolate(frame, [0, 72], [1.02, 1.1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
-    easing: Easing.bezier(0.16, 1, 0.3, 1),
-  });
-  const pullY = interpolate(lf, [10, 62], [790, 560], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.bezier(0.16, 1, 0.3, 1),
   });
 
   return (
@@ -237,54 +255,24 @@ export const Beat2ThorLokiFall: React.FC = () => {
           height: "100%",
           objectFit: "cover",
           objectPosition: "50% 25%",
-          scale: `${interpolate(lf, [0, 72], [1.02, 1.10], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-          })}`,
+          willChange: "transform",
+          transform: `scale(${zoom}) translateZ(0)`,
         }}
       />
       <AbsoluteFill
         style={{
           background:
-            "linear-gradient(90deg, rgba(6,10,14,0.78) 0%, rgba(6,10,14,0.14) 48%, rgba(6,10,14,0.35) 100%)",
+            "linear-gradient(90deg, rgba(6,10,14,0.82) 0%, rgba(6,10,14,0.16) 52%, rgba(6,10,14,0.34) 100%)",
         }}
       />
-
-      {/* Animated Glowing World Heart Orb Ripped From Loki's Chest / Yggdrasil */}
-      <svg
-        viewBox="0 0 1920 1080"
-        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }}
-      >
-        <defs>
-          <radialGradient id="worldheart-orb" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
-            <stop offset="35%" stopColor={PALETTE.gold} stopOpacity="0.95" />
-            <stop offset="70%" stopColor={PALETTE.emeraldBright} stopOpacity="0.55" />
-            <stop offset="100%" stopColor={PALETTE.emeraldBright} stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        {/* Fracture Cavity & Extraction Beam */}
-        <line
-          x1="960"
-          y1="790"
-          x2={pullX}
-          y2={pullY}
-          stroke={PALETTE.gold}
-          strokeWidth="6"
-          strokeDasharray="12 8"
-          opacity={interpolate(lf, [10, 22], [0, 0.9], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
-        />
-        <circle cx="960" cy="790" r="36" fill="none" stroke={PALETTE.crimsonBright} strokeWidth="4" strokeDasharray="8 6" />
-        {/* Extracted World Heart */}
-        <g transform={`translate(${pullX}, ${pullY})`}>
-          <circle r="110" fill="url(#worldheart-orb)" />
-          <circle r="34" fill={PALETTE.gold} stroke="#ffffff" strokeWidth="4" />
-        </g>
-      </svg>
-
+      <AbsoluteFill
+        style={{
+          background:
+            "radial-gradient(circle at 50% 45%, rgba(16, 185, 129, 0.16) 0%, rgba(6, 10, 14, 0) 62%)",
+        }}
+      />
       <RisingEmbers colorMode="emerald" />
       <VignetteOverlay strength={0.7} />
-      <TopDossierBadge code="YGGDRASIL BREACH" label="GOD OF STORIES // LOKI" accent={PALETTE.emeraldBright} />
 
       <div
         style={{
@@ -300,19 +288,19 @@ export const Beat2ThorLokiFall: React.FC = () => {
         <div
           style={{
             fontFamily: FONT_DISPLAY,
-            fontSize: 72,
+            fontSize: 74,
             lineHeight: 0.98,
             color: PALETTE.textPrimary,
-            textShadow: "0 10px 30px rgba(0,0,0,0.85)",
-            opacity: interpolate(lf, [2, 12], [0, 1], {
+            textShadow: "0 10px 30px rgba(0,0,0,0.88)",
+            opacity: interpolate(frame, [2, 12], [0, 1], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
             }),
-            translate: `0px ${interpolate(lf, [2, 14], [22, 0], {
+            transform: `translate3d(0px, ${interpolate(frame, [2, 14], [22, 0], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
               easing: Easing.bezier(0.16, 1, 0.3, 1),
-            })}px`,
+            })}px, 0px)`,
           }}
         >
           LOKI&apos;S <span style={{ color: PALETTE.gold }}>WORLD HEART</span>
@@ -321,8 +309,8 @@ export const Beat2ThorLokiFall: React.FC = () => {
         <KineticStamp
           text="RIPPED FROM THE WORLD TREE"
           color={PALETTE.emeraldBright}
-          delayFrames={Math.round(0.42 * fps)}
-          rotateDeg={-2}
+          delayFrames={Math.round(0.35 * fps)}
+          rotateDeg={-1.5}
         />
       </div>
     </AbsoluteFill>
@@ -330,60 +318,67 @@ export const Beat2ThorLokiFall: React.FC = () => {
 };
 
 /* ============================================================================
- * BEAT 3 (f304..f414 | 10.13s..13.80s): Real Steve Rogers -> Mjolnir Denied
+ * BEAT 3A (f304..f370 | 10.13s..12.33s): Real Steve Rogers
  * ============================================================================ */
-export const Beat3NomadMjolnir: React.FC = () => {
+export const Beat3aSteve: React.FC = () => {
+  const frame = useCurrentFrame();
+  const zoom = interpolate(frame, [0, 66], [1.01, 1.07], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: PALETTE.bgDeep, overflow: "hidden" }}>
+      <Img
+        src={staticFile("images/cold_steve_real.jpg")}
+        style={{
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          objectPosition: "50% 25%",
+          willChange: "transform",
+          transform: `scale(${zoom}) translateZ(0)`,
+        }}
+      />
+      <AbsoluteFill
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(6,10,14,0.25) 0%, rgba(6,10,14,0.12) 55%, rgba(6,10,14,0.82) 100%)",
+        }}
+      />
+      <VignetteOverlay strength={0.72} />
+
+      <div
+        style={{
+          position: "absolute",
+          right: 92,
+          bottom: 100,
+          fontFamily: FONT_MONO,
+          fontSize: 24,
+          fontWeight: 700,
+          color: PALETTE.cyan,
+          padding: "10px 20px",
+          backgroundColor: "rgba(7, 11, 15, 0.86)",
+          border: `2px solid ${PALETTE.cyan}`,
+        }}
+      >
+        RESPONSE VELOCITY: 0.00 m/s
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/* ============================================================================
+ * BEAT 3B (f370..f414 | 12.33s..13.80s): Mjolnir Motionless in Mud
+ * ============================================================================ */
+export const Beat3bMjolnir: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const zoom = interpolate(frame, [0, 44], [1.03, 1.08], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
 
-  const isDenied = frame >= 66;
-
-  if (!isDenied) {
-    return (
-      <AbsoluteFill style={{ backgroundColor: PALETTE.bgDeep, overflow: "hidden" }}>
-        <Img
-          src={staticFile("images/cold_steve_real.jpg")}
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            objectPosition: "50% 25%",
-            scale: `${interpolate(frame, [0, 66], [1.01, 1.07], {
-              extrapolateLeft: "clamp",
-              extrapolateRight: "clamp",
-            })}`,
-          }}
-        />
-        <AbsoluteFill
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(6,10,14,0.3) 0%, rgba(6,10,14,0.12) 55%, rgba(6,10,14,0.82) 100%)",
-          }}
-        />
-        <VignetteOverlay strength={0.72} />
-        <TopDossierBadge code="MJOLNIR LOG" label="STEVE ROGERS // HELIOS" accent={PALETTE.cyan} />
-
-        <div
-          style={{
-            position: "absolute",
-            right: 92,
-            bottom: 100,
-            fontFamily: FONT_MONO,
-            fontSize: 24,
-            fontWeight: 700,
-            color: PALETTE.cyan,
-            padding: "10px 20px",
-            backgroundColor: "rgba(7, 11, 15, 0.85)",
-            border: `2px solid ${PALETTE.cyan}`,
-          }}
-        >
-          RESPONSE VELOCITY: 0.00 m/s
-        </div>
-      </AbsoluteFill>
-    );
-  }
-
-  const df = frame - 66;
   return (
     <AbsoluteFill style={{ backgroundColor: PALETTE.bgDeep, overflow: "hidden" }}>
       <Img
@@ -392,14 +387,11 @@ export const Beat3NomadMjolnir: React.FC = () => {
           width: "100%",
           height: "100%",
           objectFit: "cover",
-          scale: `${interpolate(df, [0, 44], [1.03, 1.08], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-          })}`,
+          willChange: "transform",
+          transform: `scale(${zoom}) translateZ(0)`,
         }}
       />
       <VignetteOverlay strength={0.72} />
-      <TopDossierBadge code="MJOLNIR LOG" label="STEVE ROGERS // HELIOS" accent={PALETTE.crimsonBright} />
 
       <div
         style={{
@@ -419,7 +411,7 @@ export const Beat3NomadMjolnir: React.FC = () => {
             fontWeight: 700,
             color: PALETTE.cyan,
             padding: "10px 20px",
-            backgroundColor: "rgba(7, 11, 15, 0.85)",
+            backgroundColor: "rgba(7, 11, 15, 0.86)",
             border: `2px solid ${PALETTE.cyan}`,
           }}
         >
@@ -438,72 +430,82 @@ export const Beat3NomadMjolnir: React.FC = () => {
 };
 
 /* ============================================================================
- * BEAT 4 (f414..f708 | 13.80s..23.60s): Realistic Incursion -> Battleworld
+ * BEAT 4A (f414..f526 | 13.80s..17.53s): Realistic Incursion Collision
  * ============================================================================ */
-export const Beat4IncursionBattleworld: React.FC = () => {
+export const Beat4aIncursion: React.FC = () => {
+  const frame = useCurrentFrame();
+  const zoom = interpolate(frame, [0, 112], [1.02, 1.09], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: PALETTE.bgDeep, overflow: "hidden" }}>
+      <Img
+        src={staticFile("images/cold_incursion_collision.jpg")}
+        style={{
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          willChange: "transform",
+          transform: `scale(${zoom}) translateZ(0)`,
+        }}
+      />
+      <VignetteOverlay strength={0.62} />
+
+      <div
+        style={{
+          position: "absolute",
+          left: 110,
+          bottom: 108,
+          padding: "12px 24px",
+          backgroundColor: "rgba(9, 13, 18, 0.88)",
+          border: `2px solid ${PALETTE.crimsonBright}`,
+          opacity: interpolate(frame, [8, 22], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+        }}
+      >
+        <div style={{ fontFamily: FONT_MONO, fontSize: 18, color: PALETTE.amber, fontWeight: 700 }}>
+          COLLISION VECTOR A
+        </div>
+        <div style={{ fontFamily: FONT_DISPLAY, fontSize: 48, color: PALETTE.textPrimary }}>EARTH-616</div>
+      </div>
+
+      <div
+        style={{
+          position: "absolute",
+          right: 110,
+          bottom: 108,
+          padding: "12px 24px",
+          backgroundColor: "rgba(9, 13, 18, 0.88)",
+          border: `2px solid ${PALETTE.cyan}`,
+          textAlign: "right",
+          opacity: interpolate(frame, [16, 30], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+        }}
+      >
+        <div style={{ fontFamily: FONT_MONO, fontSize: 18, color: PALETTE.cyan, fontWeight: 700 }}>
+          COLLISION VECTOR B
+        </div>
+        <div style={{ fontFamily: FONT_DISPLAY, fontSize: 48, color: PALETTE.textPrimary }}>EARTH-828</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/* ============================================================================
+ * BEAT 4B (f526..f708 | 17.53s..23.60s): Battleworld Patchwork Planet
+ * ============================================================================ */
+export const Beat4bBattleworld: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const zoom = interpolate(frame, [0, 182], [1.01, 1.07], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
 
-  const isBattleworld = frame >= 112;
-
-  if (!isBattleworld) {
-    return (
-      <AbsoluteFill style={{ backgroundColor: PALETTE.bgDeep, overflow: "hidden" }}>
-        <Img
-          src={staticFile("images/cold_incursion_collision.jpg")}
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            scale: `${interpolate(frame, [0, 112], [1.02, 1.09], {
-              extrapolateLeft: "clamp",
-              extrapolateRight: "clamp",
-            })}`,
-          }}
-        />
-        <VignetteOverlay strength={0.62} />
-        <TopDossierBadge code="INCURSION ALERT" label="EARTH-616 × EARTH-828" accent={PALETTE.amber} />
-
-        {/* Earth Labels */}
-        <div
-          style={{
-            position: "absolute",
-            left: 110,
-            bottom: 108,
-            padding: "12px 24px",
-            backgroundColor: "rgba(9, 13, 18, 0.88)",
-            border: `2px solid ${PALETTE.crimsonBright}`,
-            opacity: interpolate(frame, [8, 22], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
-          }}
-        >
-          <div style={{ fontFamily: FONT_MONO, fontSize: 18, color: PALETTE.amber, fontWeight: 700 }}>COLLISION VECTOR A</div>
-          <div style={{ fontFamily: FONT_DISPLAY, fontSize: 48, color: PALETTE.textPrimary }}>EARTH-616</div>
-        </div>
-
-        <div
-          style={{
-            position: "absolute",
-            right: 110,
-            bottom: 108,
-            padding: "12px 24px",
-            backgroundColor: "rgba(9, 13, 18, 0.88)",
-            border: `2px solid ${PALETTE.cyan}`,
-            textAlign: "right",
-            opacity: interpolate(frame, [16, 30], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
-          }}
-        >
-          <div style={{ fontFamily: FONT_MONO, fontSize: 18, color: PALETTE.cyan, fontWeight: 700 }}>COLLISION VECTOR B</div>
-          <div style={{ fontFamily: FONT_DISPLAY, fontSize: 48, color: PALETTE.textPrimary }}>EARTH-828</div>
-        </div>
-      </AbsoluteFill>
-    );
-  }
-
-  const bf = frame - 112;
   const domains = [
-    { label: "CASTLE DOOM", x: 110, y: 265, ax: 710, ay: 350, delay: 22, color: PALETTE.crimsonBright },
-    { label: "HELIOS ARENA", x: 110, y: 690, ax: 735, ay: 680, delay: 54, color: PALETTE.gold },
-    { label: "SAVAGE GREENLAND", x: 1470, y: 650, ax: 1150, ay: 675, delay: 86, color: PALETTE.emeraldBright },
+    { label: "CASTLE DOOM", x: 110, y: 245, ax: 710, ay: 340, delay: 22, color: PALETTE.crimsonBright },
+    { label: "HELIOS ARENA", x: 110, y: 675, ax: 735, ay: 670, delay: 54, color: PALETTE.gold },
+    { label: "SAVAGE GREENLAND", x: 1470, y: 640, ax: 1150, ay: 670, delay: 86, color: PALETTE.emeraldBright },
   ];
 
   return (
@@ -514,25 +516,21 @@ export const Beat4IncursionBattleworld: React.FC = () => {
           width: "100%",
           height: "100%",
           objectFit: "cover",
-          scale: `${interpolate(bf, [0, 182], [1.01, 1.07], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-          })}`,
+          willChange: "transform",
+          transform: `scale(${zoom}) translateZ(0)`,
         }}
       />
       <AbsoluteFill
         style={{
           background:
-            "linear-gradient(180deg, rgba(6,10,14,0.25) 0%, rgba(6,10,14,0.05) 60%, rgba(6,10,14,0.82) 100%)",
+            "linear-gradient(180deg, rgba(6,10,14,0.2) 0%, rgba(6,10,14,0.05) 60%, rgba(6,10,14,0.82) 100%)",
         }}
       />
       <VignetteOverlay strength={0.62} />
-      <TopDossierBadge code="NEW WORLD" label="BATTLEWORLD PATCHWORK" accent={PALETTE.emeraldBright} />
 
-      {/* Leader lines pointing to real regions on Battleworld */}
       <svg viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }}>
         {domains.map((d) => {
-          const lineOpacity = interpolate(bf, [d.delay, d.delay + 14], [0, 0.95], {
+          const lineOpacity = interpolate(frame, [d.delay, d.delay + 14], [0, 0.95], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
           });
@@ -554,7 +552,7 @@ export const Beat4IncursionBattleworld: React.FC = () => {
       </svg>
 
       {domains.map((d) => {
-        const local = Math.max(0, bf - d.delay);
+        const local = Math.max(0, frame - d.delay);
         return (
           <div
             key={d.label}
@@ -594,7 +592,7 @@ export const Beat4IncursionBattleworld: React.FC = () => {
           letterSpacing: "0.08em",
           color: PALETTE.textPrimary,
           textShadow: "0 10px 28px rgba(0,0,0,0.92)",
-          opacity: interpolate(bf, [6, 20], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+          opacity: interpolate(frame, [6, 20], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
         }}
       >
         BATTLEWORLD
@@ -604,12 +602,14 @@ export const Beat4IncursionBattleworld: React.FC = () => {
 };
 
 /* ============================================================================
- * BEAT 5 (f708..f878 | 23.60s..29.27s): Memory Wipe + Frozen Trophy Vault
+ * BEAT 5A (f708..f794 | 23.60s..26.47s): Rewriting Survivor Memories
  * ============================================================================ */
-export const Beat5MemoryVault: React.FC = () => {
+export const Beat5aMemoryWipe: React.FC = () => {
   const frame = useCurrentFrame();
-
-  const isVaultPhase = frame >= 86;
+  const zoom = interpolate(frame, [0, 86], [1.02, 1.08], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
 
   const mindSubjects = [
     { name: "REED RICHARDS", flipAt: 10 },
@@ -620,134 +620,250 @@ export const Beat5MemoryVault: React.FC = () => {
     { name: "SHANG-CHI", flipAt: 68 },
   ];
 
-  const vaultCaptives = [
-    "SCARLET WITCH",
-    "DOCTOR STRANGE",
-    "SPIDER-MAN",
-    "HULK",
-    "CAPTAIN MARVEL",
-    "MONICA RAMBEAU",
-  ];
-
-  if (!isVaultPhase) {
-    return (
-      <AbsoluteFill style={{ backgroundColor: PALETTE.bgDeep, overflow: "hidden" }}>
-        <BlueprintGridBackdrop accent={PALETTE.emerald} opacity={0.14} />
-        <VignetteOverlay strength={0.68} />
-        <TopDossierBadge code="MIND PROTOCOL" label="MEMORY OVERRIDE ACTIVE" accent={PALETTE.emeraldBright} />
-
-        <div
-          style={{
-            position: "absolute",
-            inset: "160px 84px 100px 84px",
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            gap: 28,
-          }}
-        >
-          <div style={{ fontFamily: FONT_DISPLAY, fontSize: 64, color: PALETTE.textPrimary, letterSpacing: "0.05em" }}>
-            REWRITING SURVIVOR MEMORIES...
-          </div>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr 1fr",
-              gap: 28,
-            }}
-          >
-            {mindSubjects.map((s) => {
-              const flipped = frame >= s.flipAt;
-              return (
-                <div
-                  key={s.name}
-                  style={{
-                    padding: "30px 28px",
-                    backgroundColor: flipped ? "rgba(6, 78, 59, 0.55)" : PALETTE.bgPanel,
-                    border: `2px solid ${flipped ? PALETTE.emeraldBright : PALETTE.cyan}`,
-                    boxShadow: flipped ? `0 0 28px ${PALETTE.emeraldGlow}` : "0 12px 30px rgba(0,0,0,0.6)",
-                  }}
-                >
-                  <div style={{ fontFamily: FONT_DISPLAY, fontSize: 38, color: PALETTE.textPrimary }}>
-                    {s.name}
-                  </div>
-                  <div
-                    style={{
-                      marginTop: 12,
-                      fontFamily: FONT_MONO,
-                      fontSize: 20,
-                      fontWeight: 700,
-                      color: flipped ? PALETTE.gold : PALETTE.cyan,
-                    }}
-                  >
-                    {flipped ? "ALL HAIL GOD EMPEROR DOOM" : "MEMORY: INTACT"}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </AbsoluteFill>
-    );
-  }
-
-  const vf = frame - 86;
   return (
     <AbsoluteFill style={{ backgroundColor: PALETTE.bgDeep, overflow: "hidden" }}>
       <Img
-        src={staticFile("images/cold_frozen_vault.jpg")}
+        src={staticFile("images/cold_survivors_real.jpg")}
         style={{
           width: "100%",
           height: "100%",
           objectFit: "cover",
-          scale: `${interpolate(vf, [0, 84], [1.01, 1.07], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-          })}`,
+          objectPosition: "50% 25%",
+          willChange: "transform",
+          transform: `scale(${zoom}) translateZ(0)`,
+          opacity: 0.58,
         }}
       />
       <AbsoluteFill
         style={{
           background:
-            "linear-gradient(180deg, rgba(6,10,14,0.4) 0%, rgba(6,10,14,0.2) 55%, rgba(6,10,14,0.88) 100%)",
+            "radial-gradient(circle at 50% 45%, rgba(6, 15, 20, 0.28) 0%, rgba(5, 9, 13, 0.72) 100%)",
         }}
       />
-      <VignetteOverlay strength={0.68} />
-      <TopDossierBadge code="LATVERIAN VAULT" label="STASIS SIPHON ACTIVE" accent={PALETTE.cyan} />
+      <BlueprintGridBackdrop accent={PALETTE.emerald} opacity={0.12} />
+      <VignetteOverlay strength={0.72} />
 
       <div
         style={{
           position: "absolute",
-          left: 84,
-          right: 84,
-          bottom: 84,
+          inset: "92px 84px 92px 84px",
           display: "flex",
-          flexDirection: "row",
-          flexWrap: "wrap",
-          gap: 16,
+          flexDirection: "column",
           justifyContent: "center",
+          gap: 32,
         }}
       >
-        {vaultCaptives.map((c, idx) => (
-          <div
-            key={c}
-            style={{
-              padding: "12px 22px",
-              backgroundColor: "rgba(7, 13, 20, 0.9)",
-              border: `2px solid ${PALETTE.cyan}`,
-              fontFamily: FONT_MONO,
-              fontSize: 22,
-              fontWeight: 700,
-              color: PALETTE.textPrimary,
-              opacity: interpolate(vf, [idx * 5, idx * 5 + 10], [0, 1], {
-                extrapolateLeft: "clamp",
-                extrapolateRight: "clamp",
-              }),
-            }}
-          >
-            {c}
-          </div>
-        ))}
+        <div
+          style={{
+            fontFamily: FONT_DISPLAY,
+            fontSize: 66,
+            color: PALETTE.textPrimary,
+            letterSpacing: "0.05em",
+            textShadow: "0 8px 24px rgba(0,0,0,0.9)",
+          }}
+        >
+          REWRITING SURVIVOR MEMORIES...
+        </div>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1fr 1fr 1fr",
+            gap: 28,
+          }}
+        >
+          {mindSubjects.map((s) => {
+            const flipped = frame >= s.flipAt;
+            return (
+              <div
+                key={s.name}
+                style={{
+                  padding: "30px 28px",
+                  backgroundColor: flipped ? "rgba(6, 78, 59, 0.72)" : "rgba(10, 17, 26, 0.88)",
+                  border: `2px solid ${flipped ? PALETTE.emeraldBright : PALETTE.cyan}`,
+                  boxShadow: flipped ? `0 0 28px ${PALETTE.emeraldGlow}` : "0 12px 30px rgba(0,0,0,0.6)",
+                }}
+              >
+                <div style={{ fontFamily: FONT_DISPLAY, fontSize: 38, color: PALETTE.textPrimary }}>
+                  {s.name}
+                </div>
+                <div
+                  style={{
+                    marginTop: 12,
+                    fontFamily: FONT_MONO,
+                    fontSize: 20,
+                    fontWeight: 700,
+                    color: flipped ? PALETTE.gold : PALETTE.cyan,
+                  }}
+                >
+                  {flipped ? "ALL HAIL GOD EMPEROR DOOM" : "MEMORY: INTACT"}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/* ============================================================================
+ * BEAT 5B (f794..f878 | 26.47s..29.27s): Blue-Green Arcane Magic Stasis Vault
+ * ============================================================================ */
+export const Beat5bMagicVault: React.FC = () => {
+  const frame = useCurrentFrame();
+  const zoom = interpolate(frame, [0, 84], [1.01, 1.07], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
+  const vaultCaptives = [
+    { name: "SCARLET WITCH", img: "images/captives/scarlet_witch.jpg" },
+    { name: "DOCTOR STRANGE", img: "images/captives/doctor_strange.jpg" },
+    { name: "SPIDER-MAN", img: "images/captives/spider_man.jpg" },
+    { name: "HULK", img: "images/captives/hulk.jpg" },
+    { name: "CAPTAIN MARVEL", img: "images/captives/captain_marvel.jpg" },
+    { name: "MONICA RAMBEAU", img: "images/captives/monica_rambeau.jpg" },
+  ];
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: PALETTE.bgDeep, overflow: "hidden" }}>
+      <Img
+        src={staticFile("images/cold_magic_vault.jpg")}
+        style={{
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          willChange: "transform",
+          transform: `scale(${zoom}) translateZ(0)`,
+        }}
+      />
+      <AbsoluteFill
+        style={{
+          background:
+            "radial-gradient(circle at 50% 50%, rgba(8, 38, 42, 0.35) 0%, rgba(5, 10, 14, 0.86) 100%)",
+        }}
+      />
+      <VignetteOverlay strength={0.68} />
+
+      <div
+        style={{
+          position: "absolute",
+          inset: "74px 84px 76px 84px",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          gap: 24,
+        }}
+      >
+        <div
+          style={{
+            textAlign: "center",
+            fontFamily: FONT_DISPLAY,
+            fontSize: 64,
+            fontWeight: 700,
+            letterSpacing: "0.06em",
+            color: PALETTE.textPrimary,
+            textShadow: "0 6px 28px rgba(0, 212, 180, 0.45)",
+            opacity: interpolate(frame, [0, 10], [0, 1], {
+              extrapolateLeft: "clamp",
+              extrapolateRight: "clamp",
+            }),
+          }}
+        >
+          TRAPPED IN <span style={{ color: "#2dd4bf" }}>ARCANE STASIS</span>
+        </div>
+
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1fr 1fr 1fr",
+            gap: 26,
+            flex: 1,
+          }}
+        >
+          {vaultCaptives.map((c, idx) => {
+            const appear = interpolate(frame, [idx * 4, idx * 4 + 10], [0, 1], {
+              extrapolateLeft: "clamp",
+              extrapolateRight: "clamp",
+            });
+            return (
+              <div
+                key={c.name}
+                style={{
+                  position: "relative",
+                  overflow: "hidden",
+                  borderRadius: 12,
+                  border: "2px solid #2dd4bf",
+                  boxShadow:
+                    "0 0 32px rgba(45, 212, 191, 0.35), inset 0 0 28px rgba(16, 185, 129, 0.45)",
+                  backgroundColor: "rgba(6, 18, 22, 0.85)",
+                  opacity: appear,
+                }}
+              >
+                <Img
+                  src={staticFile(c.img)}
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    objectPosition: "50% 25%",
+                    opacity: 0.9,
+                  }}
+                />
+                {/* Blue-Green Arcane Containment Tint & Energy Vignette */}
+                <AbsoluteFill
+                  style={{
+                    background:
+                      "radial-gradient(circle at 50% 45%, rgba(45, 212, 191, 0.08) 35%, rgba(13, 148, 136, 0.52) 100%)",
+                    pointerEvents: "none",
+                  }}
+                />
+                <AbsoluteFill
+                  style={{
+                    background:
+                      "linear-gradient(180deg, rgba(4,14,18,0) 45%, rgba(4,14,18,0.92) 100%)",
+                  }}
+                />
+                <div
+                  style={{
+                    position: "absolute",
+                    left: 18,
+                    right: 18,
+                    bottom: 14,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                  }}
+                >
+                  <div
+                    style={{
+                      fontFamily: FONT_DISPLAY,
+                      fontSize: 32,
+                      fontWeight: 700,
+                      letterSpacing: "0.05em",
+                      color: PALETTE.textPrimary,
+                    }}
+                  >
+                    {c.name}
+                  </div>
+                  <div
+                    style={{
+                      fontFamily: FONT_MONO,
+                      fontSize: 15,
+                      fontWeight: 700,
+                      color: "#5eead4",
+                      padding: "4px 10px",
+                      backgroundColor: "rgba(6, 40, 38, 0.88)",
+                      border: "1px solid #2dd4bf",
+                    }}
+                  >
+                    SEALED
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </AbsoluteFill>
   );
@@ -759,6 +875,10 @@ export const Beat5MemoryVault: React.FC = () => {
 export const Beat6StarkPodCrash: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const zoom = interpolate(frame, [0, 138], [1.02, 1.09], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
 
   return (
     <AbsoluteFill style={{ backgroundColor: PALETTE.bgDeep, overflow: "hidden" }}>
@@ -768,14 +888,11 @@ export const Beat6StarkPodCrash: React.FC = () => {
           width: "100%",
           height: "100%",
           objectFit: "cover",
-          scale: `${interpolate(frame, [0, 138], [1.02, 1.09], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-          })}`,
+          willChange: "transform",
+          transform: `scale(${zoom}) translateZ(0)`,
         }}
       />
       <VignetteOverlay strength={0.68} />
-      <TopDossierBadge code="ANOMALY" label="UNREGISTERED REENTRY" accent={PALETTE.amber} />
 
       <div
         style={{
@@ -790,11 +907,11 @@ export const Beat6StarkPodCrash: React.FC = () => {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
           }),
-          translate: `${interpolate(frame, [10, 26], [-32, 0], {
+          transform: `translate3d(${interpolate(frame, [10, 26], [-32, 0], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
             easing: Easing.bezier(0.16, 1, 0.3, 1),
-          })}px 0px`,
+          })}px, 0px, 0px)`,
         }}
       >
         <div style={{ fontFamily: FONT_MONO, fontSize: 22, color: PALETTE.amber, fontWeight: 700, letterSpacing: "0.14em" }}>
@@ -867,13 +984,12 @@ export const Beat7EvidenceBoard: React.FC = () => {
     <AbsoluteFill style={{ backgroundColor: PALETTE.bgDeep, overflow: "hidden" }}>
       <BlueprintGridBackdrop accent={PALETTE.cyan} opacity={0.14} />
       <VignetteOverlay strength={0.68} />
-      <TopDossierBadge code="FORENSIC AUDIT" label="THREE INDEPENDENT SIGNALS" accent={PALETTE.cyan} />
 
       {/* Header Blueprint Banner */}
       <div
         style={{
           position: "absolute",
-          top: 150,
+          top: 96,
           left: 84,
           right: 84,
           textAlign: "center",
@@ -881,11 +997,11 @@ export const Beat7EvidenceBoard: React.FC = () => {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
           }),
-          scale: `${interpolate(frame, [168, 200], [0.92, 1], {
+          transform: `scale(${interpolate(frame, [168, 200], [0.92, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
             easing: Easing.bezier(0.16, 1, 0.3, 1),
-          })}`,
+          })}) translateZ(0)`,
         }}
       >
         <div style={{ fontFamily: FONT_MONO, fontSize: 22, color: PALETTE.gold, letterSpacing: "0.2em", fontWeight: 700 }}>
@@ -899,7 +1015,7 @@ export const Beat7EvidenceBoard: React.FC = () => {
       {/* Connecting Thread SVG */}
       <svg viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }}>
         <path
-          d="M 380 430 L 960 310 L 1540 430 M 960 310 L 960 430"
+          d="M 380 390 L 960 270 L 1540 390 M 960 270 L 960 390"
           fill="none"
           stroke={PALETTE.gold}
           strokeWidth="3.5"
@@ -915,7 +1031,7 @@ export const Beat7EvidenceBoard: React.FC = () => {
           position: "absolute",
           left: 84,
           right: 84,
-          top: 430,
+          top: 390,
           bottom: 110,
           display: "flex",
           flexDirection: "row",
@@ -940,11 +1056,11 @@ export const Beat7EvidenceBoard: React.FC = () => {
                   extrapolateLeft: "clamp",
                   extrapolateRight: "clamp",
                 }),
-                translate: `0px ${interpolate(local, [0, 0.35 * fps], [36, 0], {
+                transform: `translate3d(0px, ${interpolate(local, [0, 0.35 * fps], [36, 0], {
                   extrapolateLeft: "clamp",
                   extrapolateRight: "clamp",
                   easing: Easing.bezier(0.16, 1, 0.3, 1),
-                })}px`,
+                })}px, 0px)`,
               }}
             >
               <div>
@@ -987,7 +1103,7 @@ export const Beat8CountdownTeaser: React.FC = () => {
   const { fps } = useVideoConfig();
 
   const ranks = [
-    { num: "05", title: "THE TEN-YEAR JUMP & FROZEN VAULT", delay: 8, highlight: false },
+    { num: "05", title: "THE TEN-YEAR JUMP & MAGIC VAULT", delay: 8, highlight: false },
     { num: "04", title: "LOKI'S TIME-SLIPPING TRAP", delay: 22, highlight: false },
     { num: "03", title: "THE EARTH-1438 LIFE RAFT", delay: 36, highlight: false },
     { num: "02", title: "THE VALHALLA LOOPHOLE", delay: 50, highlight: false },
@@ -999,12 +1115,11 @@ export const Beat8CountdownTeaser: React.FC = () => {
       <BlueprintGridBackdrop accent={PALETTE.gold} opacity={0.14} />
       <RisingEmbers colorMode="amber" />
       <VignetteOverlay strength={0.72} />
-      <TopDossierBadge code="RANDROP" label="TOP 5 SECRET WARS THEORIES" accent={PALETTE.gold} />
 
       <div
         style={{
           position: "absolute",
-          inset: "152px 120px 88px 120px",
+          inset: "100px 120px 88px 120px",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
@@ -1013,6 +1128,13 @@ export const Beat8CountdownTeaser: React.FC = () => {
         {ranks.map((r) => {
           const local = Math.max(0, frame - r.delay);
           const isFocus = r.highlight && frame >= 100;
+          const focusScale = isFocus
+            ? interpolate(frame, [100, 118], [1.0, 1.03], {
+                extrapolateLeft: "clamp",
+                extrapolateRight: "clamp",
+                easing: Easing.spring({ damping: 14, stiffness: 200 }),
+              })
+            : 1;
           return (
             <div
               key={r.num}
@@ -1029,18 +1151,11 @@ export const Beat8CountdownTeaser: React.FC = () => {
                   extrapolateLeft: "clamp",
                   extrapolateRight: "clamp",
                 }),
-                translate: `${interpolate(local, [0, 0.3 * fps], [50, 0], {
+                transform: `translate3d(${interpolate(local, [0, 0.3 * fps], [50, 0], {
                   extrapolateLeft: "clamp",
                   extrapolateRight: "clamp",
                   easing: Easing.bezier(0.16, 1, 0.3, 1),
-                })}px 0px`,
-                scale: isFocus
-                  ? `${interpolate(frame, [100, 118], [1.0, 1.03], {
-                      extrapolateLeft: "clamp",
-                      extrapolateRight: "clamp",
-                      easing: Easing.spring({ damping: 14, stiffness: 200 }),
-                    })}`
-                  : "1",
+                })}px, 0px, 0px) scale(${focusScale})`,
               }}
             >
               <div

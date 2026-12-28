@@ -1,6 +1,27 @@
-import React, { useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Player, type PlayerRef } from "@remotion/player";
+import { staticFile } from "remotion";
 import { ColdOpen, COLD_OPEN_DURATION_FRAMES } from "../coldOpen/ColdOpen";
+
+const COLD_OPEN_PRELOAD_ASSETS = [
+  "images/cold_doom_throne.jpg",
+  "images/cold_doom_real.jpg",
+  "images/cold_thor_real.jpg",
+  "images/cold_loki_real.jpg",
+  "images/cold_steve_real.jpg",
+  "images/cold_mjolnir_mud.jpg",
+  "images/cold_incursion_collision.jpg",
+  "images/cold_battleworld_planet.jpg",
+  "images/cold_survivors_real.jpg",
+  "images/cold_magic_vault.jpg",
+  "images/cold_pod_crash.jpg",
+  "images/captives/scarlet_witch.jpg",
+  "images/captives/doctor_strange.jpg",
+  "images/captives/spider_man.jpg",
+  "images/captives/hulk.jpg",
+  "images/captives/captain_marvel.jpg",
+  "images/captives/monica_rambeau.jpg",
+];
 
 type ChapterId = "cold-open" | "part-5" | "part-4" | "part-3" | "part-2" | "part-1";
 
@@ -92,6 +113,21 @@ const CHAPTERS: ChapterConfig[] = [
 export const App: React.FC = () => {
   const [activeId, setActiveId] = useState<ChapterId>("cold-open");
   const playerRef = useRef<PlayerRef>(null);
+
+  useEffect(() => {
+    const imgs = COLD_OPEN_PRELOAD_ASSETS.map((path) => {
+      const img = new Image();
+      img.decoding = "async";
+      img.src = staticFile(path);
+      if (typeof img.decode === "function") {
+        img.decode().catch(() => undefined);
+      }
+      return img;
+    });
+    return () => {
+      imgs.length = 0;
+    };
+  }, []);
 
   const activeChapter = useMemo(
     () => CHAPTERS.find((c) => c.id === activeId) ?? CHAPTERS[0],
