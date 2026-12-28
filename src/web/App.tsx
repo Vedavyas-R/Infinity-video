@@ -166,7 +166,7 @@ const CHAPTERS: ChapterConfig[] = [
     beats: [
       { label: "#03 Title", time: "0:00", frame: 0 },
       { label: "Past The Spell", time: "0:03", frame: 101 },
-      { label: "AC/DC Cue", time: "0:06", frame: 192 },
+      { label: "ACDC Cue", time: "0:06", frame: 192 },
       { label: "Not Earth-616", time: "0:11", frame: 324 },
       { label: "Earth-1438 Variant", time: "0:15", frame: 454 },
       { label: "Starks Buried", time: "0:18", frame: 549 },

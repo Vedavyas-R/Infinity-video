@@ -269,7 +269,7 @@ export const P3Beat3AcdcCue: React.FC = () => {
               DOOMSDAY FINAL SHOT // SONIC SIGNATURE
             </div>
             <div style={{ fontFamily: FONT_DISPLAY, fontSize: 54, fontWeight: 700, color: PALETTE.textPrimary }}>
-              AC/DC ANNOUNCES THE SURVIVOR
+              ACDC ANNOUNCES THE SURVIVOR
             </div>
           </div>
         </div>
