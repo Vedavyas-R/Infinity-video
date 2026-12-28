@@ -3,6 +3,7 @@ import { Player, type PlayerRef } from "@remotion/player";
 import { staticFile } from "remotion";
 import { ColdOpen, COLD_OPEN_DURATION_FRAMES } from "../coldOpen/ColdOpen";
 import { Part5, PART5_DURATION_FRAMES } from "../part5/Part5";
+import { Part4, PART4_DURATION_FRAMES } from "../part4/Part4";
 
 const PRELOAD_ASSETS = [
   "images/cold_doom_throne.jpg",
@@ -34,6 +35,14 @@ const PRELOAD_ASSETS = [
   "images/part5/xmen_2028.jpg",
   "images/part5/ghostrider_2028.jpg",
   "images/part5/blackpanther_2028.jpg",
+  "images/part4/loki_throne_s2.jpg",
+  "images/part4/loki_door_doomsday.jpg",
+  "images/part4/loki_timeslip.jpg",
+  "images/part4/steve_peggy.jpg",
+  "images/part4/steve_doomsday.jpg",
+  "images/part4/thanos_timestone.jpg",
+  "images/part4/council_kangs_comic.jpg",
+  "images/part4/kang_conqueror.jpg",
 ];
 
 type ChapterId = "cold-open" | "part-5" | "part-4" | "part-3" | "part-2" | "part-1";
@@ -104,9 +113,23 @@ const CHAPTERS: ChapterConfig[] = [
     badge: "04",
     title: "Loki's Trap",
     subtitle: "Time-Slipping & World Heart (2:02 – 3:10)",
-    ready: false,
-    durationInFrames: 2057,
-    beats: [],
+    ready: true,
+    durationInFrames: PART4_DURATION_FRAMES,
+    component: Part4,
+    beats: [
+      { label: "#04 Title", time: "0:00", frame: 0 },
+      { label: "Maybe He Didn't", time: "0:03", frame: 80 },
+      { label: "Strange Parallel", time: "0:08", frame: 248 },
+      { label: "Yggdrasil TVA Card", time: "0:16", frame: 488 },
+      { label: "100 Rehearsed Loops", time: "0:22", frame: 668 },
+      { label: "Earth-828 Push", time: "0:32", frame: 956 },
+      { label: "Council of Kangs", time: "0:36", frame: 1072 },
+      { label: "Cracked Kang Trophy", time: "0:40", frame: 1186 },
+      { label: "Steve's Pocket Card", time: "0:45", frame: 1355 },
+      { label: "Core & Thor's Dreams", time: "0:51", frame: 1526 },
+      { label: "Inside The Machine", time: "0:57", frame: 1708 },
+      { label: "The Catch", time: "1:00", frame: 1800 },
+    ],
   },
   {
     id: "part-3",
@@ -138,7 +161,7 @@ const CHAPTERS: ChapterConfig[] = [
 ];
 
 export const App: React.FC = () => {
-  const [activeId, setActiveId] = useState<ChapterId>("part-5");
+  const [activeId, setActiveId] = useState<ChapterId>("part-4");
   const playerRef = useRef<PlayerRef>(null);
 
   useEffect(() => {
