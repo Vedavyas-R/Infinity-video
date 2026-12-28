@@ -5,6 +5,7 @@ import { ColdOpen, COLD_OPEN_DURATION_FRAMES } from "../coldOpen/ColdOpen";
 import { Part5, PART5_DURATION_FRAMES } from "../part5/Part5";
 import { Part4, PART4_DURATION_FRAMES } from "../part4/Part4";
 import { Part3, PART3_DURATION_FRAMES } from "../part3/Part3";
+import { Part2, PART2_DURATION_FRAMES } from "../part2/Part2";
 
 const PRELOAD_ASSETS = [
   "images/cold_doom_throne.jpg",
@@ -67,6 +68,25 @@ const PRELOAD_ASSETS = [
   "images/part3/trio_tom.jpg",
   "images/part3/ironman_doom_split.jpg",
   "images/part3/trojan_horse.jpg",
+  "images/part2/valhalla_halls.jpg",
+  "images/part2/valhalla_real_mcu.jpg",
+  "images/part2/thor_doomsday_flight.jpg",
+  "images/part2/thor_lightning_stance.jpg",
+  "images/part2/thor_doom_cathedral.jpg",
+  "images/part2/thor_doom_tony_split.jpg",
+  "images/part2/ironman_doom_mask_split.jpg",
+  "images/part2/doom_witches_entrance.jpg",
+  "images/part2/god_emperor_doom_throne.jpg",
+  "images/part2/stormbreaker_sunlight.jpg",
+  "images/part2/ig_battleworld_grid.jpg",
+  "images/part2/ig_thor_valhalla.jpg",
+  "images/part2/ig_loki_valhalla.jpg",
+  "images/part2/loki_tesseract_promise.jpg",
+  "images/part2/jane_valhalla.jpg",
+  "images/part2/heimdall_valhalla.jpg",
+  "images/part2/rune_king_thor_ravens.jpg",
+  "images/part2/rune_king_thor_odinforce.jpg",
+  "images/part2/chris_hemsworth_portrait.jpg",
 ];
 
 type ChapterId = "cold-open" | "part-5" | "part-4" | "part-3" | "part-2" | "part-1";
@@ -186,9 +206,23 @@ const CHAPTERS: ChapterConfig[] = [
     badge: "02",
     title: "Valhalla Loophole",
     subtitle: "16 IG Bios & Rune King Thor (4:24 – 5:32)",
-    ready: false,
-    durationInFrames: 2070,
-    beats: [],
+    ready: true,
+    durationInFrames: PART2_DURATION_FRAMES,
+    component: Part2,
+    beats: [
+      { label: "#02 Title", time: "0:00", frame: 0 },
+      { label: "God Holding Heart", time: "0:03", frame: 77 },
+      { label: "Thunder God Return", time: "0:08", frame: 231 },
+      { label: "Mask & Fatal Blast", time: "0:11", frame: 317 },
+      { label: "Odinforce Stormbreaker", time: "0:16", frame: 476 },
+      { label: "Doom's Cane Conduit", time: "0:23", frame: 678 },
+      { label: "16 IG Bios Wiped", time: "0:31", frame: 938 },
+      { label: "Thor & Loki: Valhalla", time: "0:40", frame: 1201 },
+      { label: "Sun Will Shine Again", time: "0:47", frame: 1416 },
+      { label: "Rune King Thor Army", time: "0:52", frame: 1563 },
+      { label: "Hemsworth & Russo", time: "1:00", frame: 1788 },
+      { label: "Endgame Callback", time: "1:06", frame: 1969 },
+    ],
   },
   {
     id: "part-1",
@@ -202,7 +236,7 @@ const CHAPTERS: ChapterConfig[] = [
 ];
 
 export const App: React.FC = () => {
-  const [activeId, setActiveId] = useState<ChapterId>("part-3");
+  const [activeId, setActiveId] = useState<ChapterId>("part-2");
   const playerRef = useRef<PlayerRef>(null);
 
   useEffect(() => {
