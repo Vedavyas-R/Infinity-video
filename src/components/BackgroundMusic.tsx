@@ -2,7 +2,7 @@ import React from "react";
 import { Audio } from "@remotion/media";
 import { interpolate, staticFile } from "remotion";
 
-export const BGM_VOLUME = 0.3;
+export const BGM_VOLUME = 0.15;
 
 type BackgroundMusicProps = {
   /** Total frame span across which the BGM plays. */
