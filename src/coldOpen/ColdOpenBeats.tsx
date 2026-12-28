@@ -438,181 +438,105 @@ export const Beat3NomadMjolnir: React.FC = () => {
 };
 
 /* ============================================================================
- * BEAT 4 (f414..f708 | 13.80s..23.60s): Incursion Fusion -> Battleworld
+ * BEAT 4 (f414..f708 | 13.80s..23.60s): Realistic Incursion -> Battleworld
  * ============================================================================ */
 export const Beat4IncursionBattleworld: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const mergeT = interpolate(frame, [0, 112], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.bezier(0.4, 0, 0.2, 1),
-  });
-  const e616X = interpolate(mergeT, [0, 1], [520, 960]);
-  const e828X = interpolate(mergeT, [0, 1], [1400, 960]);
-  const preMergeOpacity = interpolate(frame, [106, 120], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-  const postMergeScale = interpolate(frame, [112, 145], [0.78, 1.0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.spring({ damping: 14, stiffness: 180 }),
-  });
-  const postMergeOpacity = interpolate(frame, [110, 122], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const isBattleworld = frame >= 112;
 
+  if (!isBattleworld) {
+    return (
+      <AbsoluteFill style={{ backgroundColor: PALETTE.bgDeep, overflow: "hidden" }}>
+        <Img
+          src={staticFile("images/cold_incursion_collision.jpg")}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            scale: `${interpolate(frame, [0, 112], [1.02, 1.09], {
+              extrapolateLeft: "clamp",
+              extrapolateRight: "clamp",
+            })}`,
+          }}
+        />
+        <VignetteOverlay strength={0.62} />
+        <TopDossierBadge code="INCURSION ALERT" label="EARTH-616 × EARTH-828" accent={PALETTE.amber} />
+
+        {/* Earth Labels */}
+        <div
+          style={{
+            position: "absolute",
+            left: 110,
+            bottom: 108,
+            padding: "12px 24px",
+            backgroundColor: "rgba(9, 13, 18, 0.88)",
+            border: `2px solid ${PALETTE.crimsonBright}`,
+            opacity: interpolate(frame, [8, 22], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+          }}
+        >
+          <div style={{ fontFamily: FONT_MONO, fontSize: 18, color: PALETTE.amber, fontWeight: 700 }}>COLLISION VECTOR A</div>
+          <div style={{ fontFamily: FONT_DISPLAY, fontSize: 48, color: PALETTE.textPrimary }}>EARTH-616</div>
+        </div>
+
+        <div
+          style={{
+            position: "absolute",
+            right: 110,
+            bottom: 108,
+            padding: "12px 24px",
+            backgroundColor: "rgba(9, 13, 18, 0.88)",
+            border: `2px solid ${PALETTE.cyan}`,
+            textAlign: "right",
+            opacity: interpolate(frame, [16, 30], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+          }}
+        >
+          <div style={{ fontFamily: FONT_MONO, fontSize: 18, color: PALETTE.cyan, fontWeight: 700 }}>COLLISION VECTOR B</div>
+          <div style={{ fontFamily: FONT_DISPLAY, fontSize: 48, color: PALETTE.textPrimary }}>EARTH-828</div>
+        </div>
+      </AbsoluteFill>
+    );
+  }
+
+  const bf = frame - 112;
   const domains = [
-    { label: "CASTLE DOOM", x: 1350, y: 290, ax: 1110, ay: 405, delay: 142, color: PALETTE.emeraldBright },
-    { label: "HELIOS ARENA", x: 310, y: 410, ax: 810, ay: 470, delay: 175, color: PALETTE.gold },
-    { label: "SAVAGE GREENLAND", x: 1350, y: 690, ax: 1105, ay: 640, delay: 210, color: PALETTE.crimsonBright },
+    { label: "CASTLE DOOM", x: 110, y: 265, ax: 710, ay: 350, delay: 22, color: PALETTE.crimsonBright },
+    { label: "HELIOS ARENA", x: 110, y: 690, ax: 735, ay: 680, delay: 54, color: PALETTE.gold },
+    { label: "SAVAGE GREENLAND", x: 1470, y: 650, ax: 1150, ay: 675, delay: 86, color: PALETTE.emeraldBright },
   ];
 
   return (
     <AbsoluteFill style={{ backgroundColor: PALETTE.bgDeep, overflow: "hidden" }}>
-      <BlueprintGridBackdrop accent={PALETTE.emerald} opacity={0.14} />
-      <VignetteOverlay strength={0.7} />
-      <TopDossierBadge
-        code={frame < 112 ? "INCURSION ALERT" : "NEW WORLD"}
-        label={frame < 112 ? "EARTH-616 × EARTH-828" : "BATTLEWORLD PATCHWORK"}
-        accent={frame < 112 ? PALETTE.amber : PALETTE.emeraldBright}
-      />
-
-      {/* Pre-collision orbiting spheres */}
-      <svg
-        viewBox="0 0 1920 1080"
-        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: preMergeOpacity }}
-      >
-        <ellipse
-          cx="960"
-          cy="540"
-          rx={560 - mergeT * 280}
-          ry={210 - mergeT * 90}
-          fill="none"
-          stroke={PALETTE.amber}
-          strokeWidth="2.5"
-          strokeDasharray="10 8"
-          opacity="0.5"
-        />
-        <g transform={`translate(${e616X}, 540)`}>
-          <circle r="165" fill="#7f1d1d" stroke={PALETTE.crimsonBright} strokeWidth="5" />
-          <circle r="195" fill="none" stroke={PALETTE.amber} strokeWidth="2" opacity="0.5" />
-          <text
-            x="0"
-            y="-8"
-            textAnchor="middle"
-            fill={PALETTE.textPrimary}
-            fontFamily={FONT_DISPLAY}
-            fontSize="44"
-            fontWeight="700"
-          >
-            EARTH-616
-          </text>
-          <text
-            x="0"
-            y="34"
-            textAnchor="middle"
-            fill={PALETTE.amber}
-            fontFamily={FONT_MONO}
-            fontSize="20"
-            fontWeight="700"
-          >
-            COLLISION VECTOR
-          </text>
-        </g>
-        <g transform={`translate(${e828X}, 540)`}>
-          <circle r="165" fill="#0c4a6e" stroke={PALETTE.cyan} strokeWidth="5" />
-          <circle r="195" fill="none" stroke={PALETTE.cyan} strokeWidth="2" opacity="0.5" />
-          <text
-            x="0"
-            y="-8"
-            textAnchor="middle"
-            fill={PALETTE.textPrimary}
-            fontFamily={FONT_DISPLAY}
-            fontSize="44"
-            fontWeight="700"
-          >
-            EARTH-828
-          </text>
-          <text
-            x="0"
-            y="34"
-            textAnchor="middle"
-            fill={PALETTE.cyan}
-            fontFamily={FONT_MONO}
-            fontSize="20"
-            fontWeight="700"
-          >
-            COLLISION VECTOR
-          </text>
-        </g>
-      </svg>
-
-      {/* Post-collision Battleworld Patchwork Globe */}
-      <svg
-        viewBox="0 0 1920 1080"
+      <Img
+        src={staticFile("images/cold_battleworld_planet.jpg")}
         style={{
-          position: "absolute",
-          inset: 0,
           width: "100%",
           height: "100%",
-          opacity: postMergeOpacity,
-          scale: `${postMergeScale}`,
+          objectFit: "cover",
+          scale: `${interpolate(bf, [0, 182], [1.01, 1.07], {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+          })}`,
         }}
-      >
-        <defs>
-          <clipPath id="bw-globe-clip">
-            <circle cx="960" cy="540" r="245" />
-          </clipPath>
-          <radialGradient id="bw-glow" cx="50%" cy="50%" r="55%">
-            <stop offset="0%" stopColor={PALETTE.emeraldBright} stopOpacity="0.32" />
-            <stop offset="100%" stopColor={PALETTE.bgDeep} stopOpacity="0" />
-          </radialGradient>
-          <radialGradient id="bw-sphere-shade" cx="35%" cy="30%" r="70%">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.14" />
-            <stop offset="55%" stopColor="#000000" stopOpacity="0" />
-            <stop offset="100%" stopColor="#000000" stopOpacity="0.55" />
-          </radialGradient>
-        </defs>
-        <circle cx="960" cy="540" r="360" fill="url(#bw-glow)" />
+      />
+      <AbsoluteFill
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(6,10,14,0.25) 0%, rgba(6,10,14,0.05) 60%, rgba(6,10,14,0.82) 100%)",
+        }}
+      />
+      <VignetteOverlay strength={0.62} />
+      <TopDossierBadge code="NEW WORLD" label="BATTLEWORLD PATCHWORK" accent={PALETTE.emeraldBright} />
 
-        <g clipPath="url(#bw-globe-clip)">
-          <circle cx="960" cy="540" r="245" fill="#0b151e" />
-          {/* Multi-plate Jigsaw Tectonic Domains */}
-          <polygon points="710,300 940,290 910,440 780,475 700,420" fill="#1e293b" stroke={PALETTE.cyan} strokeWidth="3.5" />
-          <polygon points="940,290 1190,320 1210,470 1020,490 910,440" fill="#064e3b" stroke={PALETTE.emeraldBright} strokeWidth="3.5" />
-          <polygon points="700,420 780,475 910,440 945,595 810,645 700,590" fill="#451a03" stroke={PALETTE.gold} strokeWidth="3.5" />
-          <polygon points="910,440 1020,490 1055,615 945,595" fill="#0f766e" stroke={PALETTE.emeraldBright} strokeWidth="3" />
-          <polygon points="1020,490 1210,470 1220,660 1055,615" fill="#7f1d1d" stroke={PALETTE.crimsonBright} strokeWidth="3.5" />
-          <polygon points="700,590 810,645 945,595 975,795 730,775" fill="#1e1b4b" stroke={PALETTE.cyan} strokeWidth="3.5" />
-          <polygon points="945,595 1055,615 1220,660 1165,795 975,795" fill="#3b0764" stroke={PALETTE.amber} strokeWidth="3.5" />
-          {/* Subtle Tectonic Contour Lines */}
-          <path d="M 755 385 Q 830 375 880 410 M 990 365 Q 1085 385 1135 440 M 760 545 Q 845 535 895 570 M 1060 550 Q 1125 565 1165 605" stroke="rgba(255,255,255,0.18)" strokeWidth="2" fill="none" />
-          <circle cx="960" cy="540" r="245" fill="url(#bw-sphere-shade)" />
-        </g>
-
-        <circle cx="960" cy="540" r="245" fill="none" stroke={PALETTE.emeraldBright} strokeWidth="6" />
-        <circle
-          cx="960"
-          cy="540"
-          r="276"
-          fill="none"
-          stroke={PALETTE.gold}
-          strokeWidth="2"
-          strokeDasharray="12 10"
-          transform={`rotate(${interpolate(frame, [112, 294], [0, 38])} 960 540)`}
-        />
-
-        {/* Leader lines from Domain Tags to Tectonic Plates */}
+      {/* Leader lines pointing to real regions on Battleworld */}
+      <svg viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }}>
         {domains.map((d) => {
-          const lineOpacity = interpolate(frame, [d.delay, d.delay + 12], [0, 0.9], {
+          const lineOpacity = interpolate(bf, [d.delay, d.delay + 14], [0, 0.95], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
           });
-          const tagEdgeX = d.x < 960 ? d.x + 220 : d.x;
+          const tagEdgeX = d.x < 960 ? d.x + 245 : d.x;
           const tagMidY = d.y + 24;
           return (
             <g key={`line-${d.label}`} opacity={lineOpacity}>
@@ -620,31 +544,17 @@ export const Beat4IncursionBattleworld: React.FC = () => {
                 points={`${tagEdgeX},${tagMidY} ${d.x < 960 ? d.ax - 45 : d.ax + 45},${d.ay} ${d.ax},${d.ay}`}
                 fill="none"
                 stroke={d.color}
-                strokeWidth="2.5"
-                strokeDasharray="6 4"
+                strokeWidth="3"
+                strokeDasharray="7 5"
               />
-              <circle cx={d.ax} cy={d.ay} r="7" fill={d.color} stroke="#070b0f" strokeWidth="2.5" />
+              <circle cx={d.ax} cy={d.ay} r="8" fill={d.color} stroke="#070b0f" strokeWidth="3" />
             </g>
           );
         })}
-
-        <text
-          x="960"
-          y="878"
-          textAnchor="middle"
-          fill={PALETTE.textPrimary}
-          fontFamily={FONT_DISPLAY}
-          fontSize="74"
-          fontWeight="700"
-          letterSpacing="0.08em"
-        >
-          BATTLEWORLD
-        </text>
       </svg>
 
-      {/* Domain Callout Tags */}
       {domains.map((d) => {
-        const local = Math.max(0, frame - d.delay);
+        const local = Math.max(0, bf - d.delay);
         return (
           <div
             key={d.label}
@@ -653,28 +563,42 @@ export const Beat4IncursionBattleworld: React.FC = () => {
               left: d.x,
               top: d.y,
               padding: "10px 20px",
-              backgroundColor: PALETTE.bgPanel,
+              backgroundColor: "rgba(7, 11, 16, 0.9)",
               border: `2px solid ${d.color}`,
               fontFamily: FONT_MONO,
               fontSize: 22,
               fontWeight: 700,
               color: d.color,
-              boxShadow: "0 10px 24px rgba(0,0,0,0.65)",
+              boxShadow: "0 10px 24px rgba(0,0,0,0.7)",
               opacity: interpolate(local, [0, 0.25 * fps], [0, 1], {
                 extrapolateLeft: "clamp",
                 extrapolateRight: "clamp",
               }),
-              translate: `0px ${interpolate(local, [0, 0.25 * fps], [16, 0], {
-                extrapolateLeft: "clamp",
-                extrapolateRight: "clamp",
-                easing: Easing.bezier(0.16, 1, 0.3, 1),
-              })}px`,
             }}
           >
             {d.label}
           </div>
         );
       })}
+
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          right: 0,
+          bottom: 52,
+          textAlign: "center",
+          fontFamily: FONT_DISPLAY,
+          fontSize: 82,
+          fontWeight: 700,
+          letterSpacing: "0.08em",
+          color: PALETTE.textPrimary,
+          textShadow: "0 10px 28px rgba(0,0,0,0.92)",
+          opacity: interpolate(bf, [6, 20], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+        }}
+      >
+        BATTLEWORLD
+      </div>
     </AbsoluteFill>
   );
 };
