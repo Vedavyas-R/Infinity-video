@@ -18,21 +18,88 @@ import {
 } from "../components/ForensicHud";
 
 /* ============================================================================
- * BEAT 1 (f0..f196 | 0.00s..6.53s): Doom's Throne of Broken Worlds
+ * BEAT 1 (f0..f196 | 0.00s..6.53s): Broken Worlds -> Real Doctor Doom
  * ============================================================================ */
 export const Beat1DoomThrone: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
+  const isDoomFace = frame >= 105;
+
+  if (!isDoomFace) {
+    return (
+      <AbsoluteFill style={{ backgroundColor: PALETTE.bgDeep, overflow: "hidden" }}>
+        <Img
+          src={staticFile("images/cold_doom_throne.jpg")}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            scale: `${interpolate(frame, [0, 105], [1.02, 1.08], {
+              extrapolateLeft: "clamp",
+              extrapolateRight: "clamp",
+            })}`,
+          }}
+        />
+        <AbsoluteFill
+          style={{
+            background:
+              "linear-gradient(90deg, rgba(6, 10, 14, 0.84) 0%, rgba(6, 10, 14, 0.35) 52%, rgba(6, 10, 14, 0.12) 100%)",
+          }}
+        />
+        <RisingEmbers colorMode="mixed" />
+        <VignetteOverlay strength={0.74} />
+        <TopDossierBadge code="CASE 00" label="DOOMSDAY AFTERMATH" accent={PALETTE.emeraldBright} />
+
+        <div style={{ position: "absolute", left: 84, bottom: 118, maxWidth: 820 }}>
+          <div
+            style={{
+              fontFamily: FONT_MONO,
+              fontSize: 24,
+              fontWeight: 700,
+              letterSpacing: "0.2em",
+              color: PALETTE.emeraldBright,
+              marginBottom: 14,
+              opacity: interpolate(frame, [0.35 * fps, 0.9 * fps], [0, 1], {
+                extrapolateLeft: "clamp",
+                extrapolateRight: "clamp",
+              }),
+            }}
+          >
+            ASHES OF THE MULTIVERSE
+          </div>
+          <div
+            style={{
+              fontFamily: FONT_DISPLAY,
+              fontSize: 84,
+              lineHeight: 0.98,
+              fontWeight: 700,
+              color: PALETTE.textPrimary,
+              textShadow: "0 12px 34px rgba(0,0,0,0.85)",
+              opacity: interpolate(frame, [0.6 * fps, 1.1 * fps], [0, 1], {
+                extrapolateLeft: "clamp",
+                extrapolateRight: "clamp",
+              }),
+            }}
+          >
+            BROKEN WORLDS
+          </div>
+        </div>
+      </AbsoluteFill>
+    );
+  }
+
+  const df = frame - 105;
   return (
     <AbsoluteFill style={{ backgroundColor: PALETTE.bgDeep, overflow: "hidden" }}>
       <Img
-        src={staticFile("images/cold_doom_throne.jpg")}
+        src={staticFile("images/cold_doom_real.jpg")}
         style={{
           width: "100%",
           height: "100%",
           objectFit: "cover",
-          scale: `${interpolate(frame, [0, 196], [1.02, 1.09], {
+          objectPosition: "50% 25%",
+          scale: `${interpolate(df, [0, 91], [1.01, 1.07], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
           })}`,
@@ -41,61 +108,41 @@ export const Beat1DoomThrone: React.FC = () => {
       <AbsoluteFill
         style={{
           background:
-            "linear-gradient(90deg, rgba(6, 10, 14, 0.86) 0%, rgba(6, 10, 14, 0.42) 48%, rgba(6, 10, 14, 0.15) 100%)",
+            "linear-gradient(180deg, rgba(6, 10, 14, 0.35) 0%, rgba(6, 10, 14, 0.1) 45%, rgba(6, 10, 14, 0.88) 100%)",
         }}
       />
-      <RisingEmbers colorMode="mixed" />
-      <VignetteOverlay strength={0.74} />
-      <TopDossierBadge code="CASE 00" label="DOOMSDAY AFTERMATH" accent={PALETTE.emeraldBright} />
+      <RisingEmbers colorMode="emerald" />
+      <VignetteOverlay strength={0.72} />
+      <TopDossierBadge code="RULER // EARTH-828" label="VICTOR VON DOOM" accent={PALETTE.emeraldBright} />
 
       <div
         style={{
           position: "absolute",
           left: 84,
-          bottom: 118,
-          maxWidth: 760,
+          bottom: 92,
+          opacity: interpolate(df, [0, 10], [0, 1], {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+          }),
+          translate: `0px ${interpolate(df, [0, 12], [20, 0], {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+            easing: Easing.bezier(0.16, 1, 0.3, 1),
+          })}px`,
         }}
       >
         <div
           style={{
-            fontFamily: FONT_MONO,
-            fontSize: 22,
-            fontWeight: 700,
-            letterSpacing: "0.2em",
-            color: PALETTE.emeraldBright,
-            marginBottom: 14,
-            opacity: interpolate(frame, [0.4 * fps, 1.0 * fps], [0, 1], {
-              extrapolateLeft: "clamp",
-              extrapolateRight: "clamp",
-            }),
-          }}
-        >
-          MULTIVERSE COLLAPSE // COMPLETE
-        </div>
-
-        <div
-          style={{
             fontFamily: FONT_DISPLAY,
-            fontSize: 96,
+            fontSize: 92,
             lineHeight: 0.96,
             fontWeight: 700,
             letterSpacing: "0.04em",
             color: PALETTE.textPrimary,
-            textShadow: "0 12px 34px rgba(0,0,0,0.85)",
-            opacity: interpolate(frame, [3.2 * fps, 3.8 * fps], [0, 1], {
-              extrapolateLeft: "clamp",
-              extrapolateRight: "clamp",
-            }),
-            translate: `0px ${interpolate(frame, [3.2 * fps, 3.8 * fps], [28, 0], {
-              extrapolateLeft: "clamp",
-              extrapolateRight: "clamp",
-              easing: Easing.bezier(0.16, 1, 0.3, 1),
-            })}px`,
+            textShadow: "0 12px 34px rgba(0,0,0,0.9)",
           }}
         >
-          GOD EMPEROR
-          <br />
-          <span style={{ color: PALETTE.emeraldBright }}>DOOM</span>
+          GOD EMPEROR <span style={{ color: PALETTE.emeraldBright }}>DOOM</span>
         </div>
       </div>
     </AbsoluteFill>
@@ -103,7 +150,7 @@ export const Beat1DoomThrone: React.FC = () => {
 };
 
 /* ============================================================================
- * BEAT 2 (f196..f304 | 6.53s..10.13s): Thor Fallen + Loki's World Heart Ripped
+ * BEAT 2 (f196..f304 | 6.53s..10.13s): Real Thor Fallen + Real Loki World Heart
  * ============================================================================ */
 export const Beat2ThorLokiFall: React.FC = () => {
   const frame = useCurrentFrame();
@@ -112,14 +159,21 @@ export const Beat2ThorLokiFall: React.FC = () => {
   const isLokiPhase = frame >= 36;
 
   if (!isLokiPhase) {
+    const fadeGray = interpolate(frame, [10, 34], [0.1, 0.72], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    });
+
     return (
       <AbsoluteFill style={{ backgroundColor: PALETTE.bgDeep, overflow: "hidden" }}>
         <Img
-          src={staticFile("images/cold_thor_fallen.jpg")}
+          src={staticFile("images/cold_thor_real.jpg")}
           style={{
             width: "100%",
             height: "100%",
             objectFit: "cover",
+            objectPosition: "50% 25%",
+            filter: `grayscale(${fadeGray}) contrast(1.08)`,
             scale: `${interpolate(frame, [0, 36], [1.02, 1.08], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
@@ -129,10 +183,10 @@ export const Beat2ThorLokiFall: React.FC = () => {
         <AbsoluteFill
           style={{
             background:
-              "linear-gradient(180deg, rgba(6,10,14,0.35) 0%, rgba(6,10,14,0.12) 50%, rgba(6,10,14,0.84) 100%)",
+              "linear-gradient(180deg, rgba(6,10,14,0.3) 0%, rgba(6,10,14,0.12) 50%, rgba(6,10,14,0.88) 100%)",
           }}
         />
-        <VignetteOverlay strength={0.72} />
+        <VignetteOverlay strength={0.74} />
         <TopDossierBadge code="CASUALTY // 01" label="THOR ODINSON" accent={PALETTE.crimsonBright} />
 
         <div
@@ -163,15 +217,27 @@ export const Beat2ThorLokiFall: React.FC = () => {
   }
 
   const lf = frame - 36;
+  const pullX = interpolate(lf, [10, 62], [960, 1340], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.bezier(0.16, 1, 0.3, 1),
+  });
+  const pullY = interpolate(lf, [10, 62], [790, 560], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.bezier(0.16, 1, 0.3, 1),
+  });
+
   return (
     <AbsoluteFill style={{ backgroundColor: PALETTE.bgDeep, overflow: "hidden" }}>
       <Img
-        src={staticFile("images/cold_loki_worldheart.jpg")}
+        src={staticFile("images/cold_loki_real.jpg")}
         style={{
           width: "100%",
           height: "100%",
           objectFit: "cover",
-          scale: `${interpolate(lf, [0, 72], [1.01, 1.09], {
+          objectPosition: "50% 25%",
+          scale: `${interpolate(lf, [0, 72], [1.02, 1.10], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
           })}`,
@@ -180,9 +246,42 @@ export const Beat2ThorLokiFall: React.FC = () => {
       <AbsoluteFill
         style={{
           background:
-            "linear-gradient(90deg, rgba(6,10,14,0.82) 0%, rgba(6,10,14,0.22) 48%, rgba(6,10,14,0.2) 100%)",
+            "linear-gradient(90deg, rgba(6,10,14,0.78) 0%, rgba(6,10,14,0.14) 48%, rgba(6,10,14,0.35) 100%)",
         }}
       />
+
+      {/* Animated Glowing World Heart Orb Ripped From Loki's Chest / Yggdrasil */}
+      <svg
+        viewBox="0 0 1920 1080"
+        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }}
+      >
+        <defs>
+          <radialGradient id="worldheart-orb" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
+            <stop offset="35%" stopColor={PALETTE.gold} stopOpacity="0.95" />
+            <stop offset="70%" stopColor={PALETTE.emeraldBright} stopOpacity="0.55" />
+            <stop offset="100%" stopColor={PALETTE.emeraldBright} stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        {/* Fracture Cavity & Extraction Beam */}
+        <line
+          x1="960"
+          y1="790"
+          x2={pullX}
+          y2={pullY}
+          stroke={PALETTE.gold}
+          strokeWidth="6"
+          strokeDasharray="12 8"
+          opacity={interpolate(lf, [10, 22], [0, 0.9], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
+        />
+        <circle cx="960" cy="790" r="36" fill="none" stroke={PALETTE.crimsonBright} strokeWidth="4" strokeDasharray="8 6" />
+        {/* Extracted World Heart */}
+        <g transform={`translate(${pullX}, ${pullY})`}>
+          <circle r="110" fill="url(#worldheart-orb)" />
+          <circle r="34" fill={PALETTE.gold} stroke="#ffffff" strokeWidth="4" />
+        </g>
+      </svg>
+
       <RisingEmbers colorMode="emerald" />
       <VignetteOverlay strength={0.7} />
       <TopDossierBadge code="YGGDRASIL BREACH" label="GOD OF STORIES // LOKI" accent={PALETTE.emeraldBright} />
@@ -220,9 +319,9 @@ export const Beat2ThorLokiFall: React.FC = () => {
         </div>
 
         <KineticStamp
-          text="EXTRACTED FROM YGGDRASIL"
+          text="RIPPED FROM THE WORLD TREE"
           color={PALETTE.emeraldBright}
-          delayFrames={Math.round(0.45 * fps)}
+          delayFrames={Math.round(0.42 * fps)}
           rotateDeg={-2}
         />
       </div>
@@ -231,12 +330,60 @@ export const Beat2ThorLokiFall: React.FC = () => {
 };
 
 /* ============================================================================
- * BEAT 3 (f304..f414 | 10.13s..13.80s): Steve Reaches for Mjolnir... Nothing
+ * BEAT 3 (f304..f414 | 10.13s..13.80s): Real Steve Rogers -> Mjolnir Denied
  * ============================================================================ */
 export const Beat3NomadMjolnir: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
+  const isDenied = frame >= 66;
+
+  if (!isDenied) {
+    return (
+      <AbsoluteFill style={{ backgroundColor: PALETTE.bgDeep, overflow: "hidden" }}>
+        <Img
+          src={staticFile("images/cold_steve_real.jpg")}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            objectPosition: "50% 25%",
+            scale: `${interpolate(frame, [0, 66], [1.01, 1.07], {
+              extrapolateLeft: "clamp",
+              extrapolateRight: "clamp",
+            })}`,
+          }}
+        />
+        <AbsoluteFill
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(6,10,14,0.3) 0%, rgba(6,10,14,0.12) 55%, rgba(6,10,14,0.82) 100%)",
+          }}
+        />
+        <VignetteOverlay strength={0.72} />
+        <TopDossierBadge code="MJOLNIR LOG" label="STEVE ROGERS // HELIOS" accent={PALETTE.cyan} />
+
+        <div
+          style={{
+            position: "absolute",
+            right: 92,
+            bottom: 100,
+            fontFamily: FONT_MONO,
+            fontSize: 24,
+            fontWeight: 700,
+            color: PALETTE.cyan,
+            padding: "10px 20px",
+            backgroundColor: "rgba(7, 11, 15, 0.85)",
+            border: `2px solid ${PALETTE.cyan}`,
+          }}
+        >
+          RESPONSE VELOCITY: 0.00 m/s
+        </div>
+      </AbsoluteFill>
+    );
+  }
+
+  const df = frame - 66;
   return (
     <AbsoluteFill style={{ backgroundColor: PALETTE.bgDeep, overflow: "hidden" }}>
       <Img
@@ -245,16 +392,15 @@ export const Beat3NomadMjolnir: React.FC = () => {
           width: "100%",
           height: "100%",
           objectFit: "cover",
-          scale: `${interpolate(frame, [0, 110], [1.01, 1.07], {
+          scale: `${interpolate(df, [0, 44], [1.03, 1.08], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
           })}`,
         }}
       />
       <VignetteOverlay strength={0.72} />
-      <TopDossierBadge code="MJOLNIR LOG" label="STEVE ROGERS // HELIOS" accent={PALETTE.cyan} />
+      <TopDossierBadge code="MJOLNIR LOG" label="STEVE ROGERS // HELIOS" accent={PALETTE.crimsonBright} />
 
-      {/* Target Reticle over Hammer + Fail Stamp at f66 ("nothing happens") */}
       <div
         style={{
           position: "absolute",
@@ -275,10 +421,6 @@ export const Beat3NomadMjolnir: React.FC = () => {
             padding: "10px 20px",
             backgroundColor: "rgba(7, 11, 15, 0.85)",
             border: `2px solid ${PALETTE.cyan}`,
-            opacity: interpolate(frame, [4, 18], [0, 1], {
-              extrapolateLeft: "clamp",
-              extrapolateRight: "clamp",
-            }),
           }}
         >
           RESPONSE VELOCITY: 0.00 m/s
@@ -287,7 +429,7 @@ export const Beat3NomadMjolnir: React.FC = () => {
         <KineticStamp
           text="WORTHINESS: DENIED"
           color={PALETTE.crimsonBright}
-          delayFrames={Math.round(2.2 * fps)}
+          delayFrames={Math.round(0.08 * fps)}
           rotateDeg={-3}
         />
       </div>
