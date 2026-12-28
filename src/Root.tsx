@@ -1,9 +1,17 @@
-import { MyComposition } from "./Composition";
+import { Composition, Folder } from "remotion";
+import { ColdOpen, COLD_OPEN_DURATION_FRAMES } from "./coldOpen/ColdOpen";
 
 export const RemotionRoot: React.FC = () => {
   return (
-    <>
-      <MyComposition />
-    </>
+    <Folder name="Secret-Wars">
+      <Composition
+        id="SecretWars-ColdOpen"
+        component={ColdOpen}
+        durationInFrames={COLD_OPEN_DURATION_FRAMES}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+    </Folder>
   );
 };

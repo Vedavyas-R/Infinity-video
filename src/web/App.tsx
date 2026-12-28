@@ -1,0 +1,291 @@
+import React, { useMemo, useRef, useState } from "react";
+import { Player, type PlayerRef } from "@remotion/player";
+import { ColdOpen, COLD_OPEN_DURATION_FRAMES } from "../coldOpen/ColdOpen";
+
+type ChapterId = "cold-open" | "part-5" | "part-4" | "part-3" | "part-2" | "part-1";
+
+interface BeatMarker {
+  label: string;
+  time: string;
+  frame: number;
+}
+
+interface ChapterConfig {
+  id: ChapterId;
+  badge: string;
+  title: string;
+  subtitle: string;
+  ready: boolean;
+  durationInFrames: number;
+  component?: React.FC;
+  beats: BeatMarker[];
+}
+
+const CHAPTERS: ChapterConfig[] = [
+  {
+    id: "cold-open",
+    badge: "00",
+    title: "Cold Open",
+    subtitle: "Doomsday Aftermath & The 3 Clues (0:00 – 0:49)",
+    ready: true,
+    durationInFrames: COLD_OPEN_DURATION_FRAMES,
+    component: ColdOpen,
+    beats: [
+      { label: "Doom's Throne", time: "0:00", frame: 0 },
+      { label: "Thor & Loki Fall", time: "0:06", frame: 196 },
+      { label: "Mjolnir Denied", time: "0:10", frame: 304 },
+      { label: "Battleworld Fusion", time: "0:14", frame: 414 },
+      { label: "Memory Wipe & Vault", time: "0:24", frame: 708 },
+      { label: "Stark Pod Crash", time: "0:29", frame: 878 },
+      { label: "Evidence Pinboard", time: "0:34", frame: 1016 },
+      { label: "Countdown 5 → 1", time: "0:43", frame: 1290 },
+    ],
+  },
+  {
+    id: "part-5",
+    badge: "05",
+    title: "Ten-Year Jump & Vault",
+    subtitle: "Noah Jupe / Franklin & Scarlet Witch (0:50 – 2:01)",
+    ready: false,
+    durationInFrames: 2159,
+    beats: [],
+  },
+  {
+    id: "part-4",
+    badge: "04",
+    title: "Loki's Trap",
+    subtitle: "Time-Slipping & World Heart (2:02 – 3:10)",
+    ready: false,
+    durationInFrames: 2057,
+    beats: [],
+  },
+  {
+    id: "part-3",
+    badge: "03",
+    title: "Earth-1438 Life Raft",
+    subtitle: "Stark Solutions & Nomad (3:10 – 4:23)",
+    ready: false,
+    durationInFrames: 2196,
+    beats: [],
+  },
+  {
+    id: "part-2",
+    badge: "02",
+    title: "Valhalla Loophole",
+    subtitle: "16 IG Bios & Rune King Thor (4:24 – 5:32)",
+    ready: false,
+    durationInFrames: 2070,
+    beats: [],
+  },
+  {
+    id: "part-1",
+    badge: "01",
+    title: "The 2.0024 Mistake",
+    subtitle: "Chalkboard Proof & Worthy Nomad (5:33 – 7:07)",
+    ready: false,
+    durationInFrames: 2827,
+    beats: [],
+  },
+];
+
+export const App: React.FC = () => {
+  const [activeId, setActiveId] = useState<ChapterId>("cold-open");
+  const playerRef = useRef<PlayerRef>(null);
+
+  const activeChapter = useMemo(
+    () => CHAPTERS.find((c) => c.id === activeId) ?? CHAPTERS[0],
+    [activeId],
+  );
+
+  const handleJump = (frame: number) => {
+    const player = playerRef.current;
+    if (!player) return;
+    player.seekTo(frame);
+    player.play();
+  };
+
+  return (
+    <div
+      style={{
+        minHeight: "100vh",
+        background:
+          "radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.12) 0%, #06090d 55%)",
+        color: "#f8fafc",
+        padding: "24px 24px 48px",
+      }}
+    >
+      <div style={{ maxWidth: 1220, margin: "0 auto" }}>
+        {/* Header */}
+        <header
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 16,
+            marginBottom: 20,
+          }}
+        >
+          <div>
+            <div
+              style={{
+                fontSize: 12,
+                fontWeight: 700,
+                letterSpacing: "0.18em",
+                color: "#34d399",
+                textTransform: "uppercase",
+                marginBottom: 4,
+              }}
+            >
+              RANDROP // INFINITY VIDEO PLAYER
+            </div>
+            <h1 style={{ margin: 0, fontSize: 26, fontWeight: 800, letterSpacing: "-0.01em" }}>
+              Avengers: Secret Wars — Top 5 Theories
+            </h1>
+          </div>
+          <div
+            style={{
+              fontSize: 13,
+              color: "#94a3b8",
+              background: "rgba(15, 23, 42, 0.8)",
+              border: "1px solid rgba(148, 163, 184, 0.22)",
+              borderRadius: 8,
+              padding: "8px 14px",
+            }}
+          >
+            Space = Play / Pause · Double-click = Fullscreen · 1920×1080 @ 30fps
+          </div>
+        </header>
+
+        {/* Chapter Switcher */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))",
+            gap: 10,
+            marginBottom: 20,
+          }}
+        >
+          {CHAPTERS.map((ch) => {
+            const isSelected = ch.id === activeChapter.id;
+            return (
+              <button
+                key={ch.id}
+                type="button"
+                disabled={!ch.ready}
+                onClick={() => setActiveId(ch.id)}
+                style={{
+                  textAlign: "left",
+                  padding: "10px 14px",
+                  borderRadius: 8,
+                  cursor: ch.ready ? "pointer" : "not-allowed",
+                  border: isSelected
+                    ? "2px solid #34d399"
+                    : "1px solid rgba(148, 163, 184, 0.2)",
+                  background: isSelected
+                    ? "rgba(16, 185, 129, 0.16)"
+                    : "rgba(12, 18, 26, 0.85)",
+                  color: ch.ready ? "#f8fafc" : "#64748b",
+                  opacity: ch.ready ? 1 : 0.6,
+                }}
+              >
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    fontSize: 12,
+                    fontWeight: 700,
+                    letterSpacing: "0.08em",
+                    color: isSelected ? "#34d399" : "#facc15",
+                  }}
+                >
+                  <span>PART {ch.badge}</span>
+                  <span>{ch.ready ? "READY" : "NEXT"}</span>
+                </div>
+                <div style={{ fontSize: 14, fontWeight: 700, marginTop: 4 }}>{ch.title}</div>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Player Stage */}
+        {activeChapter.component && (
+          <div
+            style={{
+              background: "#000",
+              borderRadius: 12,
+              overflow: "hidden",
+              border: "1px solid rgba(52, 211, 153, 0.35)",
+              boxShadow: "0 24px 64px rgba(0, 0, 0, 0.75)",
+            }}
+          >
+            <Player
+              ref={playerRef}
+              key={activeChapter.id}
+              component={activeChapter.component}
+              durationInFrames={activeChapter.durationInFrames}
+              compositionWidth={1920}
+              compositionHeight={1080}
+              fps={30}
+              style={{ width: "100%", aspectRatio: "16 / 9" }}
+              controls
+              allowFullscreen
+              doubleClickToFullscreen
+              clickToPlay
+              spaceKeyToPlayOrPause
+              acknowledgeRemotionLicense
+            />
+          </div>
+        )}
+
+        {/* Beat Quick-Jump Scrubber */}
+        <div
+          style={{
+            marginTop: 18,
+            padding: "16px 18px",
+            borderRadius: 10,
+            background: "rgba(12, 18, 26, 0.9)",
+            border: "1px solid rgba(148, 163, 184, 0.2)",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              marginBottom: 12,
+            }}
+          >
+            <div style={{ fontSize: 14, fontWeight: 700, color: "#e2e8f0" }}>
+              {activeChapter.subtitle}
+            </div>
+            <div style={{ fontSize: 12, color: "#94a3b8" }}>Click any beat to jump & play</div>
+          </div>
+
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+            {activeChapter.beats.map((b) => (
+              <button
+                key={b.frame}
+                type="button"
+                onClick={() => handleJump(b.frame)}
+                style={{
+                  padding: "7px 12px",
+                  borderRadius: 6,
+                  border: "1px solid rgba(56, 189, 248, 0.35)",
+                  background: "rgba(15, 23, 42, 0.9)",
+                  color: "#e2e8f0",
+                  fontSize: 13,
+                  fontWeight: 600,
+                  cursor: "pointer",
+                }}
+              >
+                <span style={{ color: "#38bdf8", marginRight: 6 }}>{b.time}</span>
+                {b.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
