@@ -6,6 +6,7 @@ import { Part5, PART5_DURATION_FRAMES } from "../part5/Part5";
 import { Part4, PART4_DURATION_FRAMES } from "../part4/Part4";
 import { Part3, PART3_DURATION_FRAMES } from "../part3/Part3";
 import { Part2, PART2_DURATION_FRAMES } from "../part2/Part2";
+import { Part1, PART1_DURATION_FRAMES } from "../part1/Part1";
 
 const PRELOAD_ASSETS = [
   "images/cold_doom_throne.jpg",
@@ -87,6 +88,18 @@ const PRELOAD_ASSETS = [
   "images/part2/rune_king_thor_ravens.jpg",
   "images/part2/rune_king_thor_odinforce.jpg",
   "images/part2/chris_hemsworth_portrait.jpg",
+  "images/part1/doom_chalkboard_lab.jpg",
+  "images/part1/doom_reactor_blast.jpg",
+  "images/part1/valeria_sandra_huller.jpg",
+  "images/part1/doom_valeria_malachi.jpg",
+  "images/part1/nomad_doomsday.jpg",
+  "images/part1/victor_lab_rdj.jpg",
+  "images/part1/ff_annual2_explosion.jpg",
+  "images/part1/steve_doom_confrontation.jpg",
+  "images/part1/reed_chalkboard_first_steps.jpg",
+  "images/part1/steve_mjolnir_doomsday.jpg",
+  "images/part1/cap_mjolnir_endgame.jpg",
+  "images/part1/nomad_steve_iw.jpg",
 ];
 
 type ChapterId = "cold-open" | "part-5" | "part-4" | "part-3" | "part-2" | "part-1";
@@ -229,14 +242,28 @@ const CHAPTERS: ChapterConfig[] = [
     badge: "01",
     title: "The 2.0024 Mistake",
     subtitle: "Chalkboard Proof & Worthy Nomad (5:33 – 7:07)",
-    ready: false,
-    durationInFrames: 2827,
-    beats: [],
+    ready: true,
+    durationInFrames: PART1_DURATION_FRAMES,
+    component: Part1,
+    beats: [
+      { label: "#01 Title", time: "0:00", frame: 0 },
+      { label: "Valeria & Malachi", time: "0:08", frame: 260 },
+      { label: "Mjolnir Denied", time: "0:17", frame: 528 },
+      { label: "Chalkboard: 2.0024", time: "0:23", frame: 698 },
+      { label: "g-Factor 2.002319", time: "0:32", frame: 965 },
+      { label: "Victor's Own Math", time: "0:46", frame: 1392 },
+      { label: "1964 FF Annual #2", time: "0:49", frame: 1494 },
+      { label: "Joe Russo Hint", time: "1:00", frame: 1800 },
+      { label: "Myth Shatters", time: "1:06", frame: 2002 },
+      { label: "Mjolnir Flies Home", time: "1:16", frame: 2290 },
+      { label: "Final Blow Vote", time: "1:24", frame: 2530 },
+      { label: "randrop Outro", time: "1:30", frame: 2715 },
+    ],
   },
 ];
 
 export const App: React.FC = () => {
-  const [activeId, setActiveId] = useState<ChapterId>("part-2");
+  const [activeId, setActiveId] = useState<ChapterId>("part-1");
   const playerRef = useRef<PlayerRef>(null);
 
   useEffect(() => {

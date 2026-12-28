@@ -4,6 +4,7 @@ import { Part5, PART5_DURATION_FRAMES } from "./part5/Part5";
 import { Part4, PART4_DURATION_FRAMES } from "./part4/Part4";
 import { Part3, PART3_DURATION_FRAMES } from "./part3/Part3";
 import { Part2, PART2_DURATION_FRAMES } from "./part2/Part2";
+import { Part1, PART1_DURATION_FRAMES } from "./part1/Part1";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -44,6 +45,14 @@ export const RemotionRoot: React.FC = () => {
         id="SecretWars-Part2"
         component={Part2}
         durationInFrames={PART2_DURATION_FRAMES}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="SecretWars-Part1"
+        component={Part1}
+        durationInFrames={PART1_DURATION_FRAMES}
         fps={30}
         width={1920}
         height={1080}
