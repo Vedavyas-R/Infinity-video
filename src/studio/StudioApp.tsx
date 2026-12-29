@@ -49,7 +49,6 @@ export const StudioApp: React.FC<StudioAppProps> = ({ project }) => {
   const [volume, setVolume] = useState<number>(1);
   const [muted, setMuted] = useState<boolean>(false);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
-  const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const [currentFrame, setCurrentFrame] = useState<number>(0);
   const [inFrame, setInFrame] = useState<number | null>(null);
   const [outFrame, setOutFrame] = useState<number | null>(null);
@@ -85,7 +84,6 @@ export const StudioApp: React.FC<StudioAppProps> = ({ project }) => {
     setSelectedId(id);
     setCurrentFrame(0);
     setIsPlaying(false);
-    setIsFullscreen(false);
     setInFrame(null);
     setOutFrame(null);
   }, []);
@@ -102,8 +100,6 @@ export const StudioApp: React.FC<StudioAppProps> = ({ project }) => {
     const onEnded: CallbackListener<"ended"> = () => setIsPlaying(false);
     const onMute: CallbackListener<"mutechange"> = (e) => setMuted(e.detail.isMuted);
     const onVol: CallbackListener<"volumechange"> = (e) => setVolume(e.detail.volume);
-    const onFullscreen: CallbackListener<"fullscreenchange"> = (e) =>
-      setIsFullscreen(e.detail.isFullscreen);
 
     player.addEventListener("frameupdate", onFrame);
     player.addEventListener("play", onPlay);
@@ -111,7 +107,6 @@ export const StudioApp: React.FC<StudioAppProps> = ({ project }) => {
     player.addEventListener("ended", onEnded);
     player.addEventListener("mutechange", onMute);
     player.addEventListener("volumechange", onVol);
-    player.addEventListener("fullscreenchange", onFullscreen);
 
     return () => {
       player.removeEventListener("frameupdate", onFrame);
@@ -120,7 +115,6 @@ export const StudioApp: React.FC<StudioAppProps> = ({ project }) => {
       player.removeEventListener("ended", onEnded);
       player.removeEventListener("mutechange", onMute);
       player.removeEventListener("volumechange", onVol);
-      player.removeEventListener("fullscreenchange", onFullscreen);
     };
   }, [activeComp?.id]);
 
@@ -763,6 +757,7 @@ export const StudioApp: React.FC<StudioAppProps> = ({ project }) => {
                 overflow: "hidden",
                 border: "1px solid rgba(52, 211, 153, 0.28)",
                 boxShadow: "0 24px 80px rgba(0, 0, 0, 0.82)",
+                userSelect: "none",
               }}
             >
               <Player
@@ -778,11 +773,11 @@ export const StudioApp: React.FC<StudioAppProps> = ({ project }) => {
                 inFrame={inFrame}
                 outFrame={outFrame}
                 style={{ width: "100%", height: "100%" }}
-                controls={isFullscreen}
+                controls
                 showVolumeControls
                 showPlaybackRateControl
-                initiallyShowControls={isFullscreen ? 2500 : false}
-                hideControlsWhenPointerDoesntMove={2000}
+                initiallyShowControls={false}
+                hideControlsWhenPointerDoesntMove={1800}
                 allowFullscreen
                 doubleClickToFullscreen
                 clickToPlay
