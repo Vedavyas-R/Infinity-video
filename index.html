@@ -5,9 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Infinity Studio — Remote Video Viewer</title>
     <script>
-      if (window.location.pathname.indexOf("/Infinity-video") === 0) {
-        window.remotion_staticBase = "/Infinity-video";
-      }
+      (function () {
+        var host = window.location.hostname;
+        var seg = window.location.pathname.split("/").filter(Boolean)[0];
+        if (host.endsWith(".github.io") && seg) {
+          window.remotion_staticBase = "/" + seg;
+        }
+      })();
     </script>
     <style>
       *,
